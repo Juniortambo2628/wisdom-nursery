@@ -14,7 +14,7 @@
             '@type' => 'Offer',
             'priceCurrency' => 'KES',
             'price' => $plant->price,
-            'availability' => $plant->isBuyable() ? ($plant->isComingSoon() ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock') : 'https://schema.org/OutOfStock',
+            'availability' => $plant->isOnRequest() ? 'https://schema.org/LimitedAvailability' : ($plant->isBuyable() ? ($plant->isComingSoon() ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock') : 'https://schema.org/OutOfStock'),
             'url' => route('plants.show', $plant),
         ],
     ];
@@ -66,7 +66,7 @@
             {{-- Details --}}
             <div x-data="{ buyAs: 'single', qty: 1 }">
                 <p @class(['text-xs font-bold uppercase tracking-[0.12em]',
-                    'text-leaf' => $plant->availabilityTone() === 'ready',
+                    'text-leaf' => in_array($plant->availabilityTone(), ['ready', 'request'], true),
                     'text-clay' => $plant->availabilityTone() === 'soon',
                     'text-red-700' => $plant->availabilityTone() === 'out'])>
                     ● {{ $plant->availabilityTone() === 'ready' ? 'In stock · '.number_format($plant->stock_qty).' available' : $plant->availabilityLabel() }}
@@ -129,6 +129,17 @@
                     @if ($plant->isComingSoon())
                         <p class="mt-3 text-sm text-clay">Pre-order: {{ Str::lcfirst($plant->availabilityLabel()) }} ({{ $plant->ready_on->format('j M') }}). We'll SMS you when it's ready.</p>
                     @endif
+                @elseif ($plant->isOnRequest())
+                    <form method="POST" action="{{ route('quote.items') }}" class="mt-7">
+                        @csrf
+                        <input type="hidden" name="plant_id" value="{{ $plant->id }}">
+                        <p class="text-ink/80">Tell us how many you need and we'll confirm the price and when they're ready.</p>
+                        <div class="mt-4 flex gap-3">
+                            <label for="quote-qty" class="sr-only">Quantity</label>
+                            <input id="quote-qty" name="qty" type="number" min="1" value="{{ max(1, (int) $plant->bulk_min_qty) }}" class="input w-32 rounded-full text-center font-semibold">
+                            <button class="btn-dark flex-1 text-base">Add to quote list</button>
+                        </div>
+                    </form>
                 @else
                     <form method="POST" action="{{ route('plants.notify', $plant) }}" class="mt-7 max-w-md">
                         @csrf

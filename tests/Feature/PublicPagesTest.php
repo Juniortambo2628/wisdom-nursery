@@ -140,3 +140,12 @@ it('shows the five services, each linking somewhere useful', function () {
 it('shows the client testimonial on the home page', function () {
     $this->get('/')->assertSee('saving us costly replacements')->assertSee('Faith W.')->assertSee('What our customers say')->assertDontSee('[Customer testimonial]');
 });
+
+it('leads with fruit trees and shows core products without stock as available to order', function () {
+    $plant = Plant::where('slug', 'grafted-hass-avocado')->first();
+    expect($plant->availability)->toBe(\App\Enums\Availability::OnRequest)->and($plant->isBuyable())->toBeFalse();
+
+    $this->get('/plants?view=list')->assertSeeInOrder(['Grafted Hass Avocado', 'Ashoka Tree', 'Swiss Cheese Plant']);
+    $this->get('/plants/grafted-hass-avocado')->assertSee('Available to order')->assertSee('Add to quote list')->assertDontSee('Notify me');
+    $this->post('/cart', ['plant_id' => $plant->id, 'qty' => 1])->assertSessionHas('error');
+});

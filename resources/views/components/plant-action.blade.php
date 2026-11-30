@@ -5,6 +5,13 @@
         <a href="{{ route('quote.show') }}" class="btn-sm btn bg-sage text-forest hover:bg-mist">Added to quote</a>
     @elseif ($inCart)
         <a href="{{ route('cart.show') }}" class="btn-sm btn bg-mist text-leaf hover:bg-sage"><x-glyph name="check" class="h-4 w-4" /> In cart</a>
+    @elseif ($plant->isOnRequest())
+        <form method="POST" action="{{ route('quote.items') }}">
+            @csrf
+            <input type="hidden" name="plant_id" value="{{ $plant->id }}">
+            <input type="hidden" name="qty" value="{{ max(1, (int) $plant->bulk_min_qty) }}">
+            <button class="btn-dark btn-sm w-full">Ask for a quote</button>
+        </form>
     @elseif ($plant->isBuyable())
         <form method="POST" action="{{ route('cart.add') }}">
             @csrf
@@ -20,7 +27,7 @@
             <button class="btn-dark btn-sm">Send</button>
         </form>
     @endif
-    @if (! $inQuote && $plant->bulk_min_qty)
+    @if (! $inQuote && $plant->bulk_min_qty && ! $plant->isOnRequest())
         <form method="POST" action="{{ route('quote.items') }}">
             @csrf
             <input type="hidden" name="plant_id" value="{{ $plant->id }}">

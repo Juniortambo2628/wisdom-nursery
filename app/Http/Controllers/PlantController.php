@@ -24,6 +24,8 @@ class PlantController extends Controller
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('botanical_name', 'like', "%{$search}%")))
+            // Category order first (fruit trees and ornamentals lead), then each plant's own order.
+            ->orderBy(Category::select('sort_order')->whereColumn('categories.id', 'plants.category_id'))
             ->ordered()->get();
 
         return view('pages.plants.index', [

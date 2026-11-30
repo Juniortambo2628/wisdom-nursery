@@ -45,6 +45,7 @@ class DatabaseSeeder extends Seeder
         GeneratedImagesSeeder::class, // ships with its own small copies
         ClientCopySeeder::class,
         BriefPlantsSeeder::class,
+        ShopFocusSeeder::class,
     ];
 
     public function run(): void

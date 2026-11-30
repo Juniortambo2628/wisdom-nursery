@@ -2,7 +2,7 @@
 @php $tone = $plant->availabilityTone(); @endphp
 <span {{ $attributes->class([
     'inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold',
-    'text-leaf' => $tone === 'ready',
+    'text-leaf' => in_array($tone, ['ready', 'request'], true),
     'text-clay' => $tone === 'soon',
     'text-red-700' => $tone === 'out',
 ]) }}>

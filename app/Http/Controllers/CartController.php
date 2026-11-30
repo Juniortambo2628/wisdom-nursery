@@ -32,7 +32,7 @@ class CartController extends Controller
         $plant = Plant::findOrFail($data['plant_id']);
 
         if (! $plant->isBuyable()) {
-            return back()->with('error', "{$plant->name} is out of stock right now.");
+            return back()->with('error', $plant->isOnRequest() ? "{$plant->name} is available to order: add it to your quote list and we'll confirm the price." : "{$plant->name} is out of stock right now.");
         }
 
         $cart->add($plant, (int) ($data['qty'] ?? 1), $data['buy_as'] ?? 'single');

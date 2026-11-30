@@ -93,8 +93,14 @@ class Plant extends Model
     public function isBuyable(): bool
     {
         return $this->is_active
-            && $this->availability !== Availability::OutOfStock
+            && ! in_array($this->availability, [Availability::OutOfStock, Availability::OnRequest], true)
             && $this->stock_qty > 0;
+    }
+
+    /** Shown as "Available to order": customers ask for a quote instead of paying online. */
+    public function isOnRequest(): bool
+    {
+        return $this->is_active && $this->availability === Availability::OnRequest;
     }
 
     public function isComingSoon(): bool
@@ -102,9 +108,12 @@ class Plant extends Model
         return $this->availability === Availability::ReadyOn && $this->ready_on?->isFuture();
     }
 
-    /** "ready" | "soon" | "out", for the coloured availability dot. */
+    /** "ready" | "soon" | "request" | "out", for the coloured availability dot. */
     public function availabilityTone(): string
     {
+        if ($this->isOnRequest()) {
+            return 'request';
+        }
         if (! $this->isBuyable()) {
             return 'out';
         }

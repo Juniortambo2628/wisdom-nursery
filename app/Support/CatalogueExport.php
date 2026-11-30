@@ -25,7 +25,7 @@ class CatalogueExport
                     $p->slug,
                     mb_substr($p->name, 0, 150),
                     mb_substr($p->description ?: "{$p->name} from Wisdom Nursery ({$p->category->name}).", 0, 5000),
-                    $p->isBuyable() ? ($p->isComingSoon() ? 'preorder' : 'in stock') : 'out of stock',
+                    $p->isOnRequest() ? 'available for order' : ($p->isBuyable() ? ($p->isComingSoon() ? 'preorder' : 'in stock') : 'out of stock'),
                     'new',
                     $p->price.'.00 KES',
                     route('plants.show', $p),

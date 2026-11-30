@@ -6,7 +6,7 @@
     <div class="flex flex-1 flex-col p-5">
         <p @class([
             'text-[11px] font-bold uppercase tracking-[0.12em]',
-            'text-leaf' => $plant->availabilityTone() === 'ready',
+            'text-leaf' => in_array($plant->availabilityTone(), ['ready', 'request'], true),
             'text-clay' => $plant->availabilityTone() === 'soon',
             'text-ink/50' => $plant->availabilityTone() === 'out',
         ])>{{ $plant->availabilityTone() === 'ready' ? 'In stock' : $plant->availabilityLabel() }}</p>
@@ -25,6 +25,8 @@
                         <x-glyph name="plus" class="h-5 w-5" />
                     </button>
                 </form>
+            @elseif ($plant->isOnRequest())
+                <a href="{{ route('plants.show', $plant) }}" class="btn-outline btn-sm">Get a quote</a>
             @else
                 <a href="{{ route('plants.show', $plant) }}" class="btn-outline btn-sm">Notify me</a>
             @endif
