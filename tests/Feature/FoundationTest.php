@@ -23,7 +23,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Plant::count())->toBe(58)                       // 33 from Wisdom Capital + 4 grafted fruit + 13 vegetable trays + 2 cypress + 6 from the brief (hidden until priced)
         ->and(Plant::where('is_featured', true)->count())->toBe(4)
         ->and(Plant::has('images')->count())->toBe(39) // + the 4 grafted fruit trees (placeholder photo)
-        ->and(Setting::get('image_hero'))->toBe('site/header-services.webp') // matches the wording (30 Nov)
+        ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });
 
@@ -86,7 +86,7 @@ it('fills the client\'s details without overwriting what staff changed', functio
         ->and(Setting::get('about_text'))->toStartWith('Located in the warm, fertile heart of Kitui County') // the client's brief
         ->and(Setting::get('till_number'))->toBe('303030')
         ->and(Setting::get('mpesa_account'))->toBe('2043089423')
-        ->and(Setting::get('image_story_main'))->toBe('site/tip-watering.webp')
+        ->and(Setting::get('image_story_main'))->toBe('site/brand/tip-watering.webp')
         ->and(\App\Models\TeamMember::where('name', '[Name]')->count())->toBe(0)
         ->and(\App\Models\TeamMember::where('role', 'like', 'In-charge, %')->count())->toBe(5)
         ->and(\App\Models\TeamMember::count())->toBe(20) // 14 from the staff list + 6 more in the team photos
@@ -143,16 +143,17 @@ it('replaces the first, Kitui-heavy wording on sites where it already ran', func
         ->and(Setting::get('story_title'))->toBe('Toughened by the climate, ready for your land.');
 });
 
-it('uses the generated images for the tips, services and categories, keeping dashboard uploads', function () {
+it('puts every generated brand image in its slot once, then keeps later dashboard changes', function () {
     \Illuminate\Support\Facades\Storage::fake('public');
-    $this->seed(\Database\Seeders\CategorySeeder::class);
-    \App\Models\Category::where('slug', 'indoor-plants')->update(['image_path' => 'categories/uploaded-by-staff.jpg']);
     $this->seed();
 
-    expect(Post::where('slug', 'watering-how-much-and-how-often')->value('image_path'))->toBe('site/tip-watering.webp')
-        ->and(Setting::get('image_services_banner'))->toBe('site/header-services.webp')
-        ->and(Setting::get('service_3_image'))->toBe('site/service-agronomy.webp')
-        ->and(Category::where('slug', 'fruit-trees')->value('image_path'))->toBe('site/category-fruit-trees.webp')
-        ->and(Category::where('slug', 'indoor-plants')->value('image_path'))->toBe('categories/uploaded-by-staff.jpg');
-    \Illuminate\Support\Facades\Storage::disk('public')->assertExists('site/tip-watering-thumb.webp');
+    expect(Post::where('slug', 'caring-for-young-trees-in-the-first-year')->value('image_path'))->toBe('site/brand/tip-young-trees.webp')
+        ->and(Setting::get('image_quote_banner'))->toBe('site/brand/header-quote.webp')
+        ->and(Setting::get('service_5_image'))->toBe('site/brand/service-ornamentals.webp')
+        ->and(Category::where('slug', 'indoor-plants')->value('image_path'))->toBe('site/brand/category-indoor-plants.webp');
+    \Illuminate\Support\Facades\Storage::disk('public')->assertExists('site/brand/tip-watering-thumb.webp');
+
+    Category::where('slug', 'indoor-plants')->update(['image_path' => 'categories/uploaded-later.jpg']);
+    $this->seed();
+    expect(Category::where('slug', 'indoor-plants')->value('image_path'))->toBe('categories/uploaded-later.jpg');
 });
