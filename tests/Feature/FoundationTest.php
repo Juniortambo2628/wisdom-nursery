@@ -171,3 +171,11 @@ it('applies the 1 Dec price list', function () {
         ->and(Plant::where('sold_as', 'potted')->count())->toBe(0) // listed as Grafted (call with Aldo)
         ->and(Plant::where('slug', 'grafted-tommy-mango')->value('is_featured'))->toBeTrue();
 });
+
+it('puts the farm photos first in the gallery without negative sort orders', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    $this->seed();
+
+    expect(\App\Models\GalleryImage::min('sort_order'))->toBeGreaterThanOrEqual(0)
+        ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/farm/seedling-beds-1.webp');
+});

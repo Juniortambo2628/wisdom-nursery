@@ -89,8 +89,13 @@ class FarmPhotosSeeder extends Seeder
             }
         }
 
+        // Farm photos go first: move the rest down (sort_order is unsigned in MySQL).
+        $new = collect(self::GALLERY)->reject(fn ($g) => GalleryImage::where('path', "site/farm/{$g[0]}.webp")->exists());
+        if ($new->isNotEmpty()) {
+            GalleryImage::query()->increment('sort_order', count(self::GALLERY));
+        }
         foreach (self::GALLERY as $i => [$name, $caption, $group]) {
-            GalleryImage::firstOrCreate(['path' => $this->copy($name)], ['caption' => $caption, 'category' => $group, 'sort_order' => -100 + $i]);
+            GalleryImage::updateOrCreate(['path' => $this->copy($name)], ['caption' => $caption, 'category' => $group, 'sort_order' => $i]);
         }
 
         return true;
