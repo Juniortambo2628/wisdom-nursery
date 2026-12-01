@@ -1,5 +1,6 @@
 {{-- Our plants: sticky cart + quote list. Expects $cartLines, $cartWhatsapp, $quoteLines. --}}
 <aside class="space-y-5 self-start lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto" aria-label="Your cart and quote list">
+    @if (prices_shown() || $cartLines->isNotEmpty())
     <section class="card overflow-hidden border-t-4 border-leaf p-6">
         <div class="flex items-baseline justify-between">
             <h2 class="text-2xl">Your cart</h2>
@@ -25,6 +26,7 @@
             @endif
         @endif
     </section>
+    @endif
 
     <section class="rounded-card bg-sage p-6 ring-1 ring-ink/5">
         <h2 class="text-2xl">Quote list <span class="font-sans text-sm text-ink/70">for bulk orders</span></h2>

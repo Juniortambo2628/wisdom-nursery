@@ -167,5 +167,7 @@ it('applies the 1 Dec price list', function () {
         ->and(Plant::where('slug', 'tomato-ansal-f1')->value('price'))->toBe(1800)
         ->and(Plant::where('slug', 'grafted-orange')->first()->only('name', 'price', 'is_active'))->toBe(['name' => 'Grafted Pixie Orange', 'price' => 150, 'is_active' => true])
         ->and(Plant::where('slug', 'courgette')->value('price'))->toBe(8000)
-        ->and(Plant::where('slug', 'pomegranate')->value('price'))->toBe(200);
+        ->and(Plant::where('slug', 'pomegranate')->value('price'))->toBe(200)
+        ->and(Plant::where('sold_as', 'potted')->count())->toBe(0) // listed as Grafted (call with Aldo)
+        ->and(Plant::where('slug', 'grafted-tommy-mango')->value('is_featured'))->toBeTrue();
 });

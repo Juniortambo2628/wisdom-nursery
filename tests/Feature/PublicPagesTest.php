@@ -171,3 +171,14 @@ it('shows product codes, finds plants by code and puts the code on order lines',
 it('says Wisdom Propagation Nursery', function () {
     $this->get('/')->assertSee('Wisdom Propagation Nursery')->assertDontSee('Why Choose Wisdom Nursery');
 });
+
+it('hides every price and takes quote requests instead when prices are switched off', function () {
+    \App\Models\Setting::put('show_prices', '0');
+    $plant = Plant::where('slug', 'swiss-cheese-plant')->first();
+
+    expect($plant->isBuyable())->toBeFalse()->and($plant->isOnRequest())->toBeTrue();
+    $this->get('/plants?view=list')->assertOk()->assertDontSee('KSh 1,600')->assertSee('Ask for a quote');
+    $this->get('/plants/swiss-cheese-plant')->assertDontSee('KSh 1,600')->assertSee('Add to quote list')->assertDontSee('"offers"', false);
+    $this->get('/')->assertDontSee('Checkout in under a minute');
+    $this->post('/cart', ['plant_id' => $plant->id, 'qty' => 1])->assertSessionHas('error');
+});

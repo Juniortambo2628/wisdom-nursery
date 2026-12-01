@@ -33,6 +33,7 @@ class SiteSettings extends Page implements HasForms
         $values = Setting::allValues();
         // Phone numbers are a list; older data has one number in "phone".
         $values['phones'] = collect(site_phones())->map(fn ($p) => ['number' => $p['number'], 'label' => $p['label']])->all();
+        $values['show_prices'] = prices_shown();
         $this->form->fill($values);
     }
 
@@ -63,6 +64,8 @@ class SiteSettings extends Page implements HasForms
                     $t('social_facebook', 'Facebook')->url(), $t('social_instagram', 'Instagram')->url(), $t('social_tiktok', 'TikTok')->url(),
                 ]),
                 Forms\Components\Tabs\Tab::make('Ordering')->columns(2)->schema([
+                    Forms\Components\Toggle::make('show_prices')->label('Show prices on the website')->columnSpanFull()
+                        ->helperText('Off: no prices are shown and every plant is ordered by quote request (no online checkout). Prices stay saved in Plants.'),
                     $t('till_number', 'M-Pesa till or paybill number shown to customers'),
                     $t('mpesa_account', 'Paybill account number')->helperText('For a paybill only. Leave empty for a till.'),
                     $t('collection_note', 'Collection note'),
@@ -165,6 +168,7 @@ class SiteSettings extends Page implements HasForms
             ->filter(fn ($p) => $p['number'] !== '')->values()->all();
         $state['phones'] = json_encode($phones, JSON_UNESCAPED_UNICODE);
         $state['phone'] = $phones[0]['number'] ?? null; // main number, kept for anything that reads one
+        $state['show_prices'] = ! empty($state['show_prices']) ? '1' : '0';
         foreach ($state as $key => $value) {
             Setting::put($key, $value);
         }

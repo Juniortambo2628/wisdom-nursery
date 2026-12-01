@@ -8,6 +8,7 @@ enum SoldAs: string
     case PerPlant = 'per_plant';
     case Seedling = 'seedling';
     case Tray = 'tray';
+    case Grafted = 'grafted';
 
     public function label(): string
     {
@@ -16,6 +17,7 @@ enum SoldAs: string
             self::PerPlant => 'Per plant',
             self::Seedling => 'Seedling',
             self::Tray => 'Tray',
+            self::Grafted => 'Grafted',
         };
     }
 }

@@ -37,7 +37,7 @@
             <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
                 <a href="{{ route('plants.index') }}" class="btn bg-white text-forest hover:bg-mist">Shop plants</a>
                 <a href="#quote" class="btn border border-white/60 text-white hover:bg-white/10">Request a bulk quote</a>
-                <p class="hidden items-center gap-2 text-sm text-white/85 sm:ml-3 sm:flex"><x-mpesa-badge /> Pay on your phone</p>
+                @if (prices_shown())<p class="hidden items-center gap-2 text-sm text-white/85 sm:ml-3 sm:flex"><x-mpesa-badge /> Pay on your phone</p>@endif
             </div>
         </div>
     </section>
@@ -85,7 +85,7 @@
                         <div class="mt-4 flex items-baseline justify-between gap-3">
                             <h3 class="text-xl group-hover:text-leaf">{{ $category->name }}</h3>
                             <span class="shrink-0 text-sm text-ink/70">
-                                @if ($category->plants_min_price) From {{ ksh($category->plants_min_price) }} @else Ask us @endif
+                                @if ($category->plants_min_price && prices_shown()) From {{ ksh($category->plants_min_price) }} @else Ask us @endif
                             </span>
                         </div>
                         <p class="mt-1.5 text-sm text-ink/70">{{ $category->summary }}</p>
@@ -99,7 +99,7 @@
     @if ($popular->isNotEmpty())
         <section class="container-page py-20 lg:py-28">
             <x-section-heading eyebrow="Shop online" title="Popular this season">
-                <x-slot:action><p class="flex items-center gap-2 text-sm text-ink/80"><x-mpesa-badge /> Checkout in under a minute</p></x-slot:action>
+                <x-slot:action>@if (prices_shown())<p class="flex items-center gap-2 text-sm text-ink/80"><x-mpesa-badge /> Checkout in under a minute</p>@else<a href="{{ route('quote.show') }}" class="btn-outline border-forest text-forest">Request a quote</a>@endif</x-slot:action>
             </x-section-heading>
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-stagger>
                 @foreach ($popular as $plant)

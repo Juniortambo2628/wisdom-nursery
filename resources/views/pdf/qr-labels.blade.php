@@ -23,7 +23,7 @@
                     <img src="{{ $l['qr'] }}" alt="">
                     <div class="name">{{ $l['name'] }}</div>
                     @if ($l['botanical'])<div class="bot">{{ $l['botanical'] }}</div>@endif
-                    <div class="price">{{ $l['price'] }}@if ($l['code']) · {{ $l['code'] }}@endif</div>
+                    <div class="price">{{ implode(' · ', array_filter([$l['price'], $l['code']])) }}</div>
                     <div class="brand"><img src="{{ $mark }}" alt="" style="width:4mm;height:4mm;vertical-align:-0.9mm"> WISDOM PROPAGATION NURSERY · SCAN TO ORDER</div>
                 </td>
             @endforeach

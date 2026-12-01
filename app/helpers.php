@@ -95,3 +95,13 @@ if (! function_exists('media_srcset')) {
         return implode(', ', $sources);
     }
 }
+
+if (! function_exists('prices_shown')) {
+    /** Site settings → Ordering → "Show prices". Off: no prices anywhere, every plant is ordered by quote. */
+    function prices_shown(): bool
+    {
+        $value = setting('show_prices');
+
+        return $value === null || in_array($value, ['1', 'true'], true);
+    }
+}

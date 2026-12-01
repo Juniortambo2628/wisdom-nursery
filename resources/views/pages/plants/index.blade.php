@@ -64,7 +64,7 @@
                                 @if ($plant->botanical_name)<p class="truncate text-sm italic text-ink/50">{{ $plant->botanical_name }}</p>@endif
                                 @if ($plant->code)<p class="mt-1 text-xs font-semibold uppercase tracking-wide text-ink/60">Code {{ $plant->code }}</p>@endif
                                 <p class="mt-1 text-sm text-ink/70">{{ $plant->category->name }} · {{ $plant->sold_as->label() }}</p>
-                                <p class="mt-3 font-semibold">{{ $plant->priceLabel() }}</p>
+                                @if (prices_shown())<p class="mt-3 font-semibold">{{ $plant->priceLabel() }}</p>@endif
                                 <div class="mt-auto pt-4 [&>div]:items-stretch">
                                     <x-plant-action :plant="$plant" :in-cart="$cart->has($plant)" :in-quote="$quoteList->has($plant)" />
                                 </div>
@@ -102,7 +102,7 @@
                                     <td class="hidden px-3 py-4 text-ink/80 md:table-cell">{{ $plant->category->name }}</td>
                                     <td class="hidden px-3 py-4 text-ink/80 md:table-cell">{{ $plant->sold_as->label() }}</td>
                                     <td class="flex items-center justify-between gap-3 md:table-cell md:px-3 md:py-4">
-                                        <span class="whitespace-nowrap font-semibold">{{ $plant->priceLabel() }}</span>
+                                        @if (prices_shown())<span class="whitespace-nowrap font-semibold">{{ $plant->priceLabel() }}</span>@endif
                                         <x-availability :plant="$plant" class="md:hidden" />
                                     </td>
                                     <td class="hidden px-3 py-4 md:table-cell"><x-availability :plant="$plant" /></td>

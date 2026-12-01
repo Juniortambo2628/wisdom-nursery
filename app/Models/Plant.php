@@ -94,19 +94,25 @@ class Plant extends Model
     {
         return $this->is_active
             && ! in_array($this->availability, [Availability::OutOfStock, Availability::OnRequest], true)
-            && $this->stock_qty > 0;
+            && $this->stock_qty > 0
+            && prices_shown();
     }
 
     /** "KSh 1,600", or "Ask for price" while no price is set (0). */
     public function priceLabel(): string
     {
+        if (! prices_shown()) {
+            return '';
+        }
+
         return $this->price > 0 ? ksh($this->price) : 'Ask for price';
     }
 
     /** Shown as "Available to order": customers ask for a quote instead of paying online. */
     public function isOnRequest(): bool
     {
-        return $this->is_active && $this->availability === Availability::OnRequest;
+        return $this->is_active && ($this->availability === Availability::OnRequest
+            || (! prices_shown() && $this->availability !== Availability::OutOfStock));
     }
 
     public function isComingSoon(): bool
@@ -131,7 +137,7 @@ class Plant extends Model
     public function availabilityLabel(): string
     {
         if ($this->availability === Availability::Ready && $this->stock_qty <= 0) {
-            return Availability::OutOfStock->label();
+            return prices_shown() ? Availability::OutOfStock->label() : Availability::OnRequest->label();
         }
 
         if ($this->availability === Availability::ReadyOn && $this->ready_on) {
