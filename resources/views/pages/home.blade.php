@@ -101,7 +101,7 @@
             <x-section-heading eyebrow="Shop online" title="Popular this season">
                 <x-slot:action><p class="flex items-center gap-2 text-sm text-ink/80"><x-mpesa-badge /> Checkout in under a minute</p></x-slot:action>
             </x-section-heading>
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-reveal-stagger>
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-stagger>
                 @foreach ($popular as $plant)
                     <x-plant-card :plant="$plant" />
                 @endforeach

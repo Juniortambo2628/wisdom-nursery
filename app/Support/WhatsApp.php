@@ -21,7 +21,7 @@ class WhatsApp
 
     public static function forPlant(Plant $plant, int $qty = 1): ?string
     {
-        return self::link("Hello Wisdom Nursery, I'd like to order {$qty} × {$plant->name} (".ksh($plant->price).' each). '
+        return self::link("Hello Wisdom Nursery, I'd like to order {$qty} × {$plant->name}".($plant->price > 0 ? ' ('.ksh($plant->price).' each)' : '').'. '
             .route('plants.show', $plant));
     }
 

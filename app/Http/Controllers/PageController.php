@@ -20,7 +20,7 @@ class PageController extends Controller
             ->orderBy('sort_order')->get();
 
         $popular = Plant::active()->with('primaryImage', 'category')
-            ->orderByDesc('is_featured')->ordered()->limit(4)->get();
+            ->orderByDesc('is_featured')->ordered()->limit(6)->get();
 
         return view('pages.home', [
             'categories' => $categories,

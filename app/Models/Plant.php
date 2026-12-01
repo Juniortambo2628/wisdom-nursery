@@ -97,6 +97,12 @@ class Plant extends Model
             && $this->stock_qty > 0;
     }
 
+    /** "KSh 1,600", or "Ask for price" while no price is set (0). */
+    public function priceLabel(): string
+    {
+        return $this->price > 0 ? ksh($this->price) : 'Ask for price';
+    }
+
     /** Shown as "Available to order": customers ask for a quote instead of paying online. */
     public function isOnRequest(): bool
     {

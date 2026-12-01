@@ -21,8 +21,8 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('seeded:CategorySeeder'))->not->toBeNull()
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
         ->and(Plant::count())->toBe(58)                       // 33 from Wisdom Capital + 4 grafted fruit + 13 vegetable trays + 2 cypress + 6 from the brief (hidden until priced)
-        ->and(Plant::where('is_featured', true)->count())->toBe(4)
-        ->and(Plant::has('images')->count())->toBe(39) // + the 4 grafted fruit trees (placeholder photo)
+        ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
+        ->and(Plant::has('images')->count())->toBe(36) // 33 + Hass Avocado (placeholder) + the two cypresses
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });

@@ -149,3 +149,10 @@ it('leads with fruit trees and shows core products without stock as available to
     $this->get('/plants/grafted-hass-avocado')->assertSee('Available to order')->assertSee('Add to quote list')->assertDontSee('Notify me');
     $this->post('/cart', ['plant_id' => $plant->id, 'qty' => 1])->assertSessionHas('error');
 });
+
+it('shows the cypresses as available to order, asks for their price, and features them', function () {
+    expect(Plant::whereIn('slug', ['italian-cypress', 'lemon-cypress'])->where('is_featured', true)->where('is_active', true)->count())->toBe(2);
+    $this->get('/plants?category=ornamentals-palms')->assertSee('Lemon Cypress')->assertSee('Ask for price')->assertDontSee('KSh 0');
+    $this->get('/plants/italian-cypress')->assertSee('Available to order')->assertSee('Ask for price');
+    expect(\App\Models\PlantImage::where('path', 'site/brand/category-fruit-trees.webp')->count())->toBe(1);
+});

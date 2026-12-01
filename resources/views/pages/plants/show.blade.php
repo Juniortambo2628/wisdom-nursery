@@ -21,7 +21,7 @@
     if ($plant->botanical_name) { $schema['alternateName'] = $plant->botanical_name; }
 @endphp
 <x-layouts.site :title="$plant->name" active="plants"
-    :description="$plant->name.' from Wisdom Nursery, '.ksh($plant->price).' '.$soldAsNoun.'. Pay with M-Pesa, collect or get it delivered.'"
+    :description="$plant->name.' from Wisdom Nursery, '.$plant->priceLabel().($plant->price > 0 ? ' '.$soldAsNoun : '').'. Pay with M-Pesa, collect or get it delivered.'"
     :og-image="$images->first()?->url()">
     @push('head')
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
@@ -80,8 +80,8 @@
                 @endif
 
                 <p class="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="whitespace-nowrap font-display text-4xl text-forest sm:text-5xl">{{ ksh($plant->price) }}</span>
-                    <span class="text-ink/70">{{ $soldAsNoun }}</span>
+                    <span class="whitespace-nowrap font-display text-4xl text-forest sm:text-5xl">{{ $plant->priceLabel() }}</span>
+                    @if ($plant->price > 0)<span class="text-ink/70">{{ $soldAsNoun }}</span>@endif
                 </p>
 
                 @if ($plant->isBuyable())

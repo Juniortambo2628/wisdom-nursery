@@ -23,7 +23,7 @@ class QrLabels
         $labels = $plants->map(fn ($p) => [
             'name' => $p->name,
             'botanical' => $p->botanical_name,
-            'price' => ksh($p->price),
+            'price' => $p->priceLabel(),
             'url' => $url = route('plants.show', $p),
             'qr' => $qr->render($url),
         ]);

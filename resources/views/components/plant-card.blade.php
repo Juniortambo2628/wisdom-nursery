@@ -15,7 +15,7 @@
         </h3>
         <p class="mt-1 text-sm text-ink/70">{{ $plant->category->name }} · {{ $plant->sold_as->label() }}</p>
         <div class="mt-auto flex items-center justify-between pt-5">
-            <span class="font-semibold">{{ ksh($plant->price) }}</span>
+            <span class="font-semibold">{{ $plant->priceLabel() }}</span>
             @if ($plant->isBuyable())
                 <form method="POST" action="{{ route('cart.add') }}">
                     @csrf
