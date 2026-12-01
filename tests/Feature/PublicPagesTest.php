@@ -154,7 +154,7 @@ it('shows the cypresses as available to order, asks for their price, and feature
     expect(Plant::whereIn('slug', ['italian-cypress', 'lemon-cypress'])->where('is_featured', true)->where('is_active', true)->count())->toBe(2);
     $this->get('/plants?category=ornamentals-palms')->assertSee('Lemon Cypress')->assertSee('Ask for price')->assertDontSee('KSh 0');
     $this->get('/plants/italian-cypress')->assertSee('Available to order')->assertSee('Ask for price');
-    expect(\App\Models\PlantImage::where('path', 'site/brand/category-fruit-trees.webp')->count())->toBe(1);
+    expect(\App\Models\PlantImage::where('path', 'site/brand/category-fruit-trees.webp')->count())->toBe(0); // Hass now has its own photo
 });
 
 it('shows product codes, finds plants by code and puts the code on order lines', function () {

@@ -51,6 +51,7 @@ class DatabaseSeeder extends Seeder
         PriceListSeeder::class,
         ProductCodesSeeder::class,
         AldoCallSeeder::class,
+        FarmPhotosSeeder::class,
     ];
 
     public function run(): void

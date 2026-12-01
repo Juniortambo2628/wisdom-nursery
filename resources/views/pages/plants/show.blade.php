@@ -86,7 +86,7 @@
 
                 <p class="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     @if (prices_shown())<span class="whitespace-nowrap font-display text-4xl text-forest sm:text-5xl">{{ $plant->priceLabel() }}</span>@endif
-                    @if ($plant->price > 0)<span class="text-ink/70">{{ $soldAsNoun }}</span>@endif
+                    @if ($plant->price > 0 && prices_shown())<span class="text-ink/70">{{ $soldAsNoun }}</span>@endif
                 </p>
 
                 @if ($plant->isBuyable())

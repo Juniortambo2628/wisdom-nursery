@@ -22,7 +22,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
         ->and(Plant::count())->toBe(76)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 from the brief + 18 from the 1 Dec price list
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
-        ->and(Plant::has('images')->count())->toBe(36) // 33 + Hass Avocado (placeholder) + the two cypresses
+        ->and(Plant::has('images')->count())->toBe(40) // 33 + Hass Avocado + the two cypresses + Pixie orange, spinach, cabbage, sukuma (farm photos)
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });
@@ -86,7 +86,7 @@ it('fills the client\'s details without overwriting what staff changed', functio
         ->and(Setting::get('about_text'))->toStartWith('Located in the warm, fertile heart of Kitui County') // the client's brief
         ->and(Setting::get('till_number'))->toBe('303030')
         ->and(Setting::get('mpesa_account'))->toBe('2043089423')
-        ->and(Setting::get('image_story_main'))->toBe('site/brand/tip-watering.webp')
+        ->and(Setting::get('image_story_main'))->toBe('site/farm/dam-2.webp') // the dam (Aldo, 1 Dec)
         ->and(\App\Models\TeamMember::where('name', '[Name]')->count())->toBe(0)
         ->and(\App\Models\TeamMember::where('role', 'like', 'In-charge, %')->count())->toBe(5)
         ->and(\App\Models\TeamMember::count())->toBe(20) // 14 from the staff list + 6 more in the team photos
