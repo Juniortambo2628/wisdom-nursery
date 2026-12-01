@@ -35,12 +35,14 @@ class PlantResource extends Resource
                 Forms\Components\TextInput::make('name')->required()->maxLength(120)
                     ->live(onBlur: true)->afterStateUpdated(fn ($state, Forms\Set $set, ?Plant $record) => $record ? null : $set('slug', Str::slug($state))),
                 Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->helperText('Part of the web address; avoid changing it once QR labels are printed.'),
+                Forms\Components\TextInput::make('code')->label('Product code')->maxLength(40)->unique(ignoreRecord: true)
+                    ->placeholder('e.g. SU-04-VG')->helperText('From the nursery price list. Shown on the plant page and in orders.'),
                 Forms\Components\TextInput::make('botanical_name'),
                 Forms\Components\Select::make('category_id')->relationship('category', 'name')->required(),
                 Forms\Components\Textarea::make('description')->rows(3)->columnSpanFull(),
             ]),
             Forms\Components\Section::make('Price and stock')->columns(3)->schema([
-                Forms\Components\TextInput::make('price')->label('Price (KSh)')->numeric()->minValue(1)->required(),
+                Forms\Components\TextInput::make('price')->label('Price (KSh)')->numeric()->minValue(0)->required()->helperText('0 shows "Ask for price".'),
                 Forms\Components\Select::make('sold_as')->options(collect(SoldAs::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()]))->required(),
                 Forms\Components\TextInput::make('stock_qty')->label('In stock')->numeric()->minValue(0)->required(),
                 Forms\Components\Select::make('availability')->options(collect(Availability::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()]))->required()->live(),
@@ -79,8 +81,9 @@ class PlantResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('primaryImage.path')->disk('public')->label('')->square()->size(40),
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable()->description(fn (Plant $p) => $p->category->name),
+                Tables\Columns\TextColumn::make('code')->label('Code')->searchable()->sortable()->placeholder('-')->toggleable(),
                 // Quick edits straight from the list (handoff: quick price and stock edits).
-                Tables\Columns\TextInputColumn::make('price')->label('Price (KSh)')->type('number')->rules(['required', 'integer', 'min:1'])->width('9rem'),
+                Tables\Columns\TextInputColumn::make('price')->label('Price (KSh)')->type('number')->rules(['required', 'integer', 'min:0'])->width('9rem'),
                 Tables\Columns\TextInputColumn::make('stock_qty')->label('In stock')->type('number')->rules(['required', 'integer', 'min:0'])->width('8rem'),
                 Tables\Columns\SelectColumn::make('availability')->options(collect(Availability::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()]))->selectablePlaceholder(false),
                 Tables\Columns\ToggleColumn::make('is_active')->label('Visible'),

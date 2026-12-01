@@ -124,9 +124,9 @@ it('uses the client\'s own wording, without overwriting staff edits', function (
         ->and(Setting::get('site_tagline'))->toBe('Growing Green. Cultivating Prosperity.')
         ->and(Setting::get('advantage_5_title'))->toBe('Serving Kenya and Beyond')
         ->and(Plant::where('slug', 'bougainvillea')->value('is_active'))->toBeFalse();
-    $this->get('/')->assertSee('Growing Green.')->assertSee('Why Choose Wisdom Nursery?')->assertSee('Our Commitment')
+    $this->get('/')->assertSee('Growing Green.')->assertSee('Why Choose Wisdom Propagation Nursery?')->assertSee('Our Commitment')
         ->assertSee('Quality Ornamental Plants, Grafted Fruit Trees and Horticultural Seedlings')
-        ->assertDontSee('Wisdom Propagation')->assertDontSee('Bougainvillea');
+        ->assertDontSee('Bougainvillea');
     $this->get('/about')->assertSee('Located in the warm, fertile heart of Kitui County');
 });
 

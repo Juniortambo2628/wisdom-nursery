@@ -24,6 +24,7 @@ class QrLabels
             'name' => $p->name,
             'botanical' => $p->botanical_name,
             'price' => $p->priceLabel(),
+            'code' => $p->code,
             'url' => $url = route('plants.show', $p),
             'qr' => $qr->render($url),
         ]);

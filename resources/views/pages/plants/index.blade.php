@@ -1,5 +1,5 @@
 <x-layouts.site title="Our plants" active="plants"
-    description="See what's growing at Wisdom Nursery now, with prices and availability. Buy online with M-Pesa, or request a quote for bulk orders.">
+    description="See what's growing at Wisdom Propagation Nursery now, with prices and availability. Buy online with M-Pesa, or request a quote for bulk orders.">
     @php
         // A category shows one of its own plants (popular ones first); "All" shows the nursery photo.
         $heroPlant = $activeCategory ? $plants->first(fn ($p) => $p->primaryImage) : null;
@@ -29,7 +29,7 @@
                 <div class="flex items-center gap-2">
                 <div class="relative flex-1 lg:w-64 lg:flex-none">
                     <label for="plant-search" class="sr-only">Search plants</label>
-                    <input id="plant-search" type="search" name="q" value="{{ $search }}" placeholder="Search plants…" class="input rounded-full pl-10">
+                    <input id="plant-search" type="search" name="q" value="{{ $search }}" placeholder="Search plants or codes…" class="input rounded-full pl-10">
                     <x-glyph name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
                 </div>
                 {{-- Grid / list toggle; the choice stays on category and search links. --}}
@@ -62,6 +62,7 @@
                                     <a href="{{ route('plants.show', $plant) }}" class="hover:text-leaf">{{ $plant->name }}</a>
                                 </h2>
                                 @if ($plant->botanical_name)<p class="truncate text-sm italic text-ink/50">{{ $plant->botanical_name }}</p>@endif
+                                @if ($plant->code)<p class="mt-1 text-xs font-semibold uppercase tracking-wide text-ink/60">Code {{ $plant->code }}</p>@endif
                                 <p class="mt-1 text-sm text-ink/70">{{ $plant->category->name }} · {{ $plant->sold_as->label() }}</p>
                                 <p class="mt-3 font-semibold">{{ $plant->priceLabel() }}</p>
                                 <div class="mt-auto pt-4 [&>div]:items-stretch">
@@ -95,6 +96,7 @@
                                     <td class="md:py-4 md:pr-3">
                                         <a href="{{ route('plants.show', $plant) }}" class="-my-2 inline-block py-2.5 font-semibold hover:text-leaf">{{ $plant->name }}</a>
                                         @if ($plant->botanical_name)<p class="text-sm italic text-ink/50">{{ $plant->botanical_name }}</p>@endif
+                                        @if ($plant->code)<p class="text-xs font-semibold uppercase tracking-wide text-ink/60">Code {{ $plant->code }}</p>@endif
                                         <p class="text-sm text-ink/70 md:hidden">{{ $plant->category->name }} · {{ $plant->sold_as->label() }}</p>
                                     </td>
                                     <td class="hidden px-3 py-4 text-ink/80 md:table-cell">{{ $plant->category->name }}</td>

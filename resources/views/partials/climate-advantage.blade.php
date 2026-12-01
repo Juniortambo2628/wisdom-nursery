@@ -1,4 +1,4 @@
-{{-- "Why Choose Wisdom Nursery?" (Home, About): the client's five points. Text in Site settings → Home page. --}}
+{{-- "Why Choose Wisdom Propagation Nursery?" (Home, About): the client's five points. Text in Site settings → Home page. --}}
 @php
     $points = collect(range(1, 5))
         ->map(fn ($i) => ['title' => setting("advantage_{$i}_title"), 'text' => setting("advantage_{$i}_text")])
@@ -11,7 +11,7 @@
                 @if ($eyebrow = setting('advantage_eyebrow'))
                     <p class="text-sm font-bold uppercase tracking-[0.18em] text-moss">{{ $eyebrow }}</p>
                 @endif
-                <h2 class="mt-4 text-4xl text-white sm:text-5xl">{{ setting('advantage_title', 'Why Choose Wisdom Nursery?') }}</h2>
+                <h2 class="mt-4 text-4xl text-white sm:text-5xl">{{ setting('advantage_title', 'Why Choose Wisdom Propagation Nursery?') }}</h2>
                 @if ($lead = setting('advantage_lead'))
                     <p class="mt-6 text-lg leading-relaxed text-white/90">{{ $lead }}</p>
                 @endif

@@ -156,3 +156,17 @@ it('shows the cypresses as available to order, asks for their price, and feature
     $this->get('/plants/italian-cypress')->assertSee('Available to order')->assertSee('Ask for price');
     expect(\App\Models\PlantImage::where('path', 'site/brand/category-fruit-trees.webp')->count())->toBe(1);
 });
+
+it('shows product codes, finds plants by code and puts the code on order lines', function () {
+    $this->seed(\Database\Seeders\ProductCodesSeeder::class);
+    $cabbage = Plant::where('slug', 'cabbage')->first();
+    expect($cabbage->code)->toBe('CAB-08-VG');
+
+    $this->get('/plants/cabbage')->assertSee('Product code: CAB-08-VG');
+    $this->get('/plants?q=CAB-08')->assertSee('Cabbage')->assertDontSee('Swiss Cheese Plant');
+    expect(urldecode((string) \App\Support\WhatsApp::forPlant($cabbage)))->toContain('Cabbage (CAB-08-VG)');
+});
+
+it('says Wisdom Propagation Nursery', function () {
+    $this->get('/')->assertSee('Wisdom Propagation Nursery')->assertDontSee('Why Choose Wisdom Nursery');
+});

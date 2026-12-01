@@ -19,9 +19,10 @@
         ],
     ];
     if ($plant->botanical_name) { $schema['alternateName'] = $plant->botanical_name; }
+    if ($plant->code) { $schema['sku'] = $plant->code; }
 @endphp
 <x-layouts.site :title="$plant->name" active="plants"
-    :description="$plant->name.' from Wisdom Nursery, '.$plant->priceLabel().($plant->price > 0 ? ' '.$soldAsNoun : '').'. Pay with M-Pesa, collect or get it delivered.'"
+    :description="$plant->name.' from Wisdom Propagation Nursery, '.$plant->priceLabel().($plant->price > 0 ? ' '.$soldAsNoun : '').'. Pay with M-Pesa, collect or get it delivered.'"
     :og-image="$images->first()?->url()">
     @push('head')
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
@@ -72,6 +73,9 @@
                     ● {{ $plant->availabilityTone() === 'ready' ? 'In stock · '.number_format($plant->stock_qty).' available' : $plant->availabilityLabel() }}
                 </p>
                 <h1 class="mt-3 text-4xl sm:text-5xl lg:text-6xl">{{ $plant->name }}</h1>
+                @if ($plant->code)
+                    <p class="mt-3 inline-flex rounded-full bg-sage px-3 py-1 text-sm font-semibold text-forest">Product code: {{ $plant->code }}</p>
+                @endif
                 @if ($plant->botanical_name)
                     <p class="mt-3 font-display text-xl italic text-ink/80">{{ $plant->botanical_name }}</p>
                 @endif

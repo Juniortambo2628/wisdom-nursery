@@ -52,7 +52,7 @@ class QuoteController extends Controller
             ]);
 
             foreach ($lines as $line) {
-                $quote->items()->create(['plant_id' => $line->plant->id, 'plant_name' => $line->plant->name, 'quantity' => $line->qty]);
+                $quote->items()->create(['plant_id' => $line->plant->id, 'plant_name' => $line->plant->name.($line->plant->code ? " [{$line->plant->code}]" : ''), 'quantity' => $line->qty]);
             }
             if (! empty($data['plants'])) {
                 $quote->items()->create(['plant_name' => $data['plants'], 'quantity' => (int) ($data['quantity'] ?? 1)]);

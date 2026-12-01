@@ -95,7 +95,7 @@ class Cart
                 'unitPrice' => $unit,
                 'unitsPerItem' => $isSet ? $plant->set_size : 1,
                 'lineTotal' => $unit * $qty,
-                'label' => $isSet ? "{$plant->name} (set of {$plant->set_size})" : $plant->name,
+                'label' => ($isSet ? "{$plant->name} (set of {$plant->set_size})" : $plant->name).($plant->code ? " [{$plant->code}]" : ''),
             ];
         })->filter()->values();
     }
