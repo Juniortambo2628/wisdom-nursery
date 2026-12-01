@@ -20,7 +20,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('phone'))->toBe('+254 700 000 000')
         ->and(Setting::get('seeded:CategorySeeder'))->not->toBeNull()
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
-        ->and(Plant::count())->toBe(58)                       // 33 from Wisdom Capital + 4 grafted fruit + 13 vegetable trays + 2 cypress + 6 from the brief (hidden until priced)
+        ->and(Plant::count())->toBe(76)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 from the brief + 18 from the 1 Dec price list
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
         ->and(Plant::has('images')->count())->toBe(36) // 33 + Hass Avocado (placeholder) + the two cypresses
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
@@ -70,9 +70,9 @@ it('adds the vegetable trays with the client\'s prices, not yet in stock', funct
     $this->seed();
 
     $veg = Plant::whereHas('category', fn ($q) => $q->where('slug', 'vegetable-seedlings'))->get();
-    expect($veg)->toHaveCount(13)
-        ->and($veg->firstWhere('name', 'Tomato Ansal F1')->price)->toBe(1900)
-        ->and($veg->firstWhere('name', 'Onion')->price)->toBe(1600)
+    expect($veg)->toHaveCount(28) // 13 from 27 Nov + 15 from the 1 Dec price list
+        ->and($veg->firstWhere('name', 'Tomato Ansal F1')->price)->toBe(1800) // repriced 1 Dec
+        ->and($veg->firstWhere('name', 'Onion')->price)->toBe(500) // repriced 1 Dec
         ->and($veg->every(fn ($p) => $p->sold_as === \App\Enums\SoldAs::Tray && $p->stock_qty === 0))->toBeTrue();
 });
 
@@ -156,4 +156,16 @@ it('puts every generated brand image in its slot once, then keeps later dashboar
     Category::where('slug', 'indoor-plants')->update(['image_path' => 'categories/uploaded-later.jpg']);
     $this->seed();
     expect(Category::where('slug', 'indoor-plants')->value('image_path'))->toBe('categories/uploaded-later.jpg');
+});
+
+it('applies the 1 Dec price list', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    $this->seed();
+
+    expect(Plant::where('slug', 'cabbage')->value('price'))->toBe(1000)
+        ->and(Plant::where('slug', 'onion')->value('price'))->toBe(500)
+        ->and(Plant::where('slug', 'tomato-ansal-f1')->value('price'))->toBe(1800)
+        ->and(Plant::where('slug', 'grafted-orange')->first()->only('name', 'price', 'is_active'))->toBe(['name' => 'Grafted Pixie Orange', 'price' => 150, 'is_active' => true])
+        ->and(Plant::where('slug', 'courgette')->value('price'))->toBe(8000)
+        ->and(Plant::where('slug', 'pomegranate')->value('price'))->toBe(200);
 });
