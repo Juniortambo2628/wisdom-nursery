@@ -164,6 +164,7 @@ it('shows product codes, finds plants by code and puts the code on order lines',
 
     $this->get('/plants/cabbage')->assertSee('Product code: CAB-08-VG');
     $this->get('/plants?q=CAB-08')->assertSee('Cabbage')->assertDontSee('Swiss Cheese Plant');
+    config()->set('nursery.whatsapp', '0712 345 678'); // CI has no number, which hides WhatsApp links
     expect(urldecode((string) \App\Support\WhatsApp::forPlant($cabbage)))->toContain('Cabbage (CAB-08-VG)');
 });
 
