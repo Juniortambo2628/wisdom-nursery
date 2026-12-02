@@ -180,5 +180,6 @@ it('puts the farm photos first in the gallery without negative sort orders', fun
         ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/round3/nursery-at-scale.webp') // nursery at scale leads (2 Dec)
         ->and(Plant::where('slug', 'grafted-tommy-mango')->first()->primaryImage->path)->toBe('site/round3/mango-tommy.webp')
         ->and(Plant::where('slug', 'grafted-hass-avocado')->first()->images()->count())->toBe(2)
+        ->and(Plant::where('slug', 'queen-palm')->first()->primaryImage->path)->toBe('site/round3/queen-palm.webp')
         ->and(Setting::get('service_4_title'))->toBe('Tree grafting');
 });

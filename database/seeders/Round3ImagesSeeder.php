@@ -21,6 +21,7 @@ class Round3ImagesSeeder extends Seeder
         'grafted-tommy-mango' => ['mango-tommy', true],
         'grafted-purple-passion' => ['purple-passion', true],
         'grafted-hass-avocado' => ['avocado-young', false], // after the tree in fruit
+        'queen-palm' => ['queen-palm', true],
     ];
 
     public function run(): bool

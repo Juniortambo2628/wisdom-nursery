@@ -54,6 +54,7 @@ class DatabaseSeeder extends Seeder
         FarmPhotosSeeder::class,
         AldoRound3Seeder::class,
         Round3ImagesSeeder::class,
+        QueenPalmSeeder::class,
     ];
 
     public function run(): void
