@@ -57,6 +57,7 @@ class DatabaseSeeder extends Seeder
         QueenPalmSeeder::class,
         VegPhotosSeeder::class,
         VegPhotosBatch2Seeder::class,
+        VegPhotosBatch3Seeder::class,
     ];
 
     public function run(): void
