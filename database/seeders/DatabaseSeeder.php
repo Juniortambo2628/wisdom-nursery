@@ -53,6 +53,7 @@ class DatabaseSeeder extends Seeder
         AldoCallSeeder::class,
         FarmPhotosSeeder::class,
         AldoRound3Seeder::class,
+        Round3ImagesSeeder::class,
     ];
 
     public function run(): void

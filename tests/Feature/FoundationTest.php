@@ -22,7 +22,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
         ->and(Plant::count())->toBe(77)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 brief + 18 price list + purple passion
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
-        ->and(Plant::has('images')->count())->toBe(40) // 33 + Hass Avocado + the two cypresses + Pixie orange, spinach, cabbage, sukuma (farm photos)
+        ->and(Plant::has('images')->count())->toBe(42) // 33 + Hass + 2 cypresses + Pixie, spinach, cabbage, sukuma + mango, purple passion
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });
@@ -177,6 +177,8 @@ it('puts the farm photos first in the gallery without negative sort orders', fun
     $this->seed();
 
     expect(\App\Models\GalleryImage::min('sort_order'))->toBeGreaterThanOrEqual(0)
-        ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/farm/fruit-seedlings-shade-net.webp') // wide photo leads (2 Dec)
+        ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/round3/nursery-at-scale.webp') // nursery at scale leads (2 Dec)
+        ->and(Plant::where('slug', 'grafted-tommy-mango')->first()->primaryImage->path)->toBe('site/round3/mango-tommy.webp')
+        ->and(Plant::where('slug', 'grafted-hass-avocado')->first()->images()->count())->toBe(2)
         ->and(Setting::get('service_4_title'))->toBe('Tree grafting');
 });
