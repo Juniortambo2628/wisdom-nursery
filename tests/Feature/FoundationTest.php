@@ -22,7 +22,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
         ->and(Plant::count())->toBe(77)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 brief + 18 price list + purple passion
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
-        ->and(Plant::has('images')->count())->toBe(55) // 42 + 13 vegetable trays (seedling-tray photos, batch 1)
+        ->and(Plant::has('images')->count())->toBe(62) // 42 + 13 vegetable trays (batch 1) + 7 (batch 2)
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });
