@@ -82,7 +82,7 @@
             </nav>
             <div class="flex items-center gap-3">
                 <a href="{{ route('quote.show') }}" class="btn hidden border border-forest px-4 py-2 text-forest hover:bg-forest hover:text-white sm:inline-flex">Request a quote</a>
-                <a href="{{ route('cart.show') }}" class="relative grid h-12 w-12 place-items-center rounded-full border border-ink/10 bg-white text-forest hover:border-leaf" aria-label="Cart, {{ $cartCount }} {{ \Illuminate\Support\Str::plural('item', $cartCount) }}">
+                <a href="{{ route('cart.show') }}" id="header-cart" data-swap class="relative grid h-12 w-12 place-items-center rounded-full border border-ink/10 bg-white text-forest hover:border-leaf" aria-label="Cart, {{ $cartCount }} {{ \Illuminate\Support\Str::plural('item', $cartCount) }}">
                     <x-glyph name="cart" />
                     @if ($cartCount > 0)
                         <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-clay px-1 text-[11px] font-bold text-white">{{ $cartCount }}</span>
@@ -117,6 +117,7 @@
         </div>
     </nav>
 
+    <div id="flash">
     @if (session('status') && ! session('quote_sent') && ! session('contact_sent'))
         <div class="container-page pt-4" role="status">
             <p class="rounded-xl bg-sage px-4 py-3 text-sm font-medium text-forest">{{ session('status') }}</p>
@@ -127,6 +128,7 @@
             <p class="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('error') }}</p>
         </div>
     @endif
+    </div>
 
     <main id="main">{{ $slot }}</main>
 

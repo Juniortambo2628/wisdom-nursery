@@ -1,19 +1,19 @@
 {{-- The action for a plant in the shop list: In cart / Added to quote / Add to cart / Notify me. --}}
 @props(['plant', 'inCart' => false, 'inQuote' => false])
-<div class="flex flex-col items-stretch gap-1.5 sm:items-end" x-data="{ notify: false }">
+<div id="plant-action-{{ $plant->id }}" data-swap class="flex flex-col items-stretch gap-1.5 sm:items-end" x-data="{ notify: false }">
     @if ($inQuote)
         <a href="{{ route('quote.show') }}" class="btn-sm btn bg-sage text-forest hover:bg-mist">Added to quote</a>
     @elseif ($inCart)
         <a href="{{ route('cart.show') }}" class="btn-sm btn bg-mist text-leaf hover:bg-sage"><x-glyph name="check" class="h-4 w-4" /> In cart</a>
     @elseif ($plant->isOnRequest())
-        <form method="POST" action="{{ route('quote.items') }}">
+        <form method="POST" action="{{ route('quote.items') }}" data-ajax>
             @csrf
             <input type="hidden" name="plant_id" value="{{ $plant->id }}">
             <input type="hidden" name="qty" value="{{ max(1, (int) $plant->bulk_min_qty) }}">
             <button class="btn-dark btn-sm w-full">Ask for a quote</button>
         </form>
     @elseif ($plant->isBuyable())
-        <form method="POST" action="{{ route('cart.add') }}">
+        <form method="POST" action="{{ route('cart.add') }}" data-ajax>
             @csrf
             <input type="hidden" name="plant_id" value="{{ $plant->id }}">
             <button class="btn-primary btn-sm w-full">Add to cart</button>
@@ -28,7 +28,7 @@
         </form>
     @endif
     @if (! $inQuote && $plant->bulk_min_qty && ! $plant->isOnRequest())
-        <form method="POST" action="{{ route('quote.items') }}">
+        <form method="POST" action="{{ route('quote.items') }}" data-ajax>
             @csrf
             <input type="hidden" name="plant_id" value="{{ $plant->id }}">
             <input type="hidden" name="qty" value="{{ $plant->bulk_min_qty }}">

@@ -1,5 +1,5 @@
 {{-- Our plants: sticky cart + quote list. Expects $cartLines, $cartWhatsapp, $quoteLines. --}}
-<aside class="space-y-5 self-start lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto" aria-label="Your cart and quote list">
+<aside id="shop-sidebar" data-swap class="space-y-5 self-start lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto" aria-label="Your cart and quote list">
     @if (prices_shown() || $cartLines->isNotEmpty())
     <section class="card overflow-hidden border-t-4 border-leaf p-6">
         <div class="flex items-baseline justify-between">
@@ -40,11 +40,11 @@
                             <p class="text-[15px]">{{ $line->plant->name }}</p>
                             <p class="text-sm text-ink/50">{{ $line->plant->sold_as->label() }}</p>
                         </div>
-                        <form method="POST" action="{{ route('quote.items') }}" x-data>
+                        <form method="POST" action="{{ route('quote.items') }}" data-ajax x-data>
                             @csrf
                             <input type="hidden" name="plant_id" value="{{ $line->plant->id }}">
                             <label class="sr-only" for="q-{{ $line->plant->id }}">Quantity of {{ $line->plant->name }}</label>
-                            <input id="q-{{ $line->plant->id }}" name="qty" type="number" min="0" value="{{ $line->qty }}" class="input w-28 py-2.5 text-right" @change="$el.form.submit()">
+                            <input id="q-{{ $line->plant->id }}" name="qty" type="number" min="0" value="{{ $line->qty }}" class="input w-28 py-2.5 text-right" @change="$el.form.requestSubmit()">
                         </form>
                     </li>
                 @endforeach
