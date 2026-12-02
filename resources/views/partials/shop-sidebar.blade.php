@@ -20,7 +20,11 @@
             <div class="flex justify-between border-t border-ink/10 pt-4 text-lg font-semibold">
                 <span>Total</span><span>{{ ksh($cartLines->sum('lineTotal')) }}</span>
             </div>
+            @if (prices_shown())
             <a href="{{ route('checkout.show') }}" class="btn-primary mt-5 w-full">Checkout · <x-mpesa-badge /></a>
+            @else
+                <a href="{{ route('quote.show') }}" class="btn-primary mt-5 w-full">Request a quote instead</a>
+            @endif
             @if ($cartWhatsapp)
                 <a href="{{ $cartWhatsapp }}" target="_blank" rel="noopener" class="mt-1 block py-2.5 text-center text-sm text-ink/70 hover:text-leaf">or send this cart on WhatsApp</a>
             @endif

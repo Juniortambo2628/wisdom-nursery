@@ -11,9 +11,12 @@ use Illuminate\View\View;
 
 class CartController extends Controller
 {
-    public function show(Cart $cart): View
+    public function show(Cart $cart): View|\Illuminate\Http\RedirectResponse
     {
         $lines = $cart->lines();
+        if (! prices_shown() && $lines->isEmpty()) {
+            return redirect()->route('quote.show'); // ordering is by quote while prices are hidden
+        }
 
         return view('pages.cart', [
             'lines' => $lines,

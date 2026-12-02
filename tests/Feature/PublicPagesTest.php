@@ -182,3 +182,15 @@ it('hides every price and takes quote requests instead when prices are switched 
     $this->get('/')->assertDontSee('Checkout in under a minute');
     $this->post('/cart', ['plant_id' => $plant->id, 'qty' => 1])->assertSessionHas('error');
 });
+
+it('points the header at the quote list and sends cart visitors to quotes while prices are hidden', function () {
+    \App\Models\Setting::put('show_prices', '0');
+
+    $this->get('/plants')->assertSee('aria-label="Quote list, 0 items"', false)->assertSee('Order by quote for any quantity');
+    $this->get('/cart')->assertRedirect(route('quote.show'));
+    $this->get('/checkout')->assertRedirect(route('quote.show'));
+
+    \App\Models\Setting::put('show_prices', '1');
+    $this->get('/cart')->assertOk();
+    $this->get('/plants')->assertSee('aria-label="Cart, 0 items"', false);
+});

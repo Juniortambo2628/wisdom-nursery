@@ -19,6 +19,9 @@ class CheckoutController extends Controller
     public function show(Cart $cart): View|RedirectResponse
     {
         $lines = $cart->lines();
+        if (! prices_shown()) {
+            return redirect()->route('quote.show');
+        }
         if ($lines->isEmpty()) {
             return redirect()->route('cart.show');
         }

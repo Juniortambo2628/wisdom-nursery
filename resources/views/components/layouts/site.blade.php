@@ -61,7 +61,7 @@
     {{-- Top strip --}}
     <div class="hidden bg-forest text-xs text-white/85 sm:block">
         <div class="container-page flex items-center justify-between gap-4 py-2.5">
-            <p>Pay with M-Pesa · Collect at the nursery or get it delivered</p>
+            <p>{{ prices_shown() ? 'Pay with M-Pesa' : 'Order by quote for any quantity' }} · Collect at the nursery or get it delivered</p>
             <p>Call / WhatsApp <x-phone-numbers /> · {{ setting('hours') }}</p>
         </div>
     </div>
@@ -82,10 +82,13 @@
             </nav>
             <div class="flex items-center gap-3">
                 <a href="{{ route('quote.show') }}" class="btn hidden border border-forest px-4 py-2 text-forest hover:bg-forest hover:text-white sm:inline-flex">Request a quote</a>
-                <a href="{{ route('cart.show') }}" id="header-cart" data-swap class="relative grid h-12 w-12 place-items-center rounded-full border border-ink/10 bg-white text-forest hover:border-leaf" aria-label="Cart, {{ $cartCount }} {{ \Illuminate\Support\Str::plural('item', $cartCount) }}">
-                    <x-glyph name="cart" />
-                    @if ($cartCount > 0)
-                        <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-clay px-1 text-[11px] font-bold text-white">{{ $cartCount }}</span>
+                {{-- Prices hidden: the icon is the quote list (the cart returns with prices). --}}
+                @php $quoteMode = ! prices_shown() && $cartCount === 0; $iconCount = $quoteMode ? $quoteCount : $cartCount; @endphp
+                <a href="{{ $quoteMode ? route('quote.show') : route('cart.show') }}" id="header-cart" data-swap class="relative grid h-12 w-12 place-items-center rounded-full border border-ink/10 bg-white text-forest hover:border-leaf"
+                   aria-label="{{ $quoteMode ? 'Quote list' : 'Cart' }}, {{ $iconCount }} {{ \Illuminate\Support\Str::plural('item', $iconCount) }}" title="{{ $quoteMode ? 'Quote list' : 'Cart' }}">
+                    <x-glyph :name="$quoteMode ? 'list' : 'cart'" />
+                    @if ($iconCount > 0)
+                        <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-clay px-1 text-[11px] font-bold text-white">{{ $iconCount }}</span>
                     @endif
                 </a>
                 <button type="button" class="grid h-12 w-10 place-items-center text-forest xl:hidden" @click="menu = true" aria-label="Open menu" :aria-expanded="menu">

@@ -38,7 +38,11 @@
                 <section class="card self-start p-6 sm:p-8">
                     <div class="flex justify-between text-xl font-semibold"><span>Subtotal</span><span class="text-forest">{{ ksh($subtotal) }}</span></div>
                     <p class="mt-2 text-sm text-ink/70">Collection is free. Delivery fees are shown at the next step.</p>
+                    @if (prices_shown())
                     <a href="{{ route('checkout.show') }}" class="btn-primary mt-6 w-full">Checkout · <x-mpesa-badge /></a>
+                    @else
+                        <a href="{{ route('quote.show') }}" class="btn-primary mt-6 w-full">Request a quote instead</a>
+                    @endif
                     @if ($whatsapp)
                         <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="mt-1 block py-2.5 text-center text-sm text-ink/70 hover:text-leaf">or send this cart on WhatsApp</a>
                     @endif
