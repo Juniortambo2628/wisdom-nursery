@@ -47,7 +47,7 @@ class PageController extends Controller
             1 => [route('plants.index', ['category' => 'vegetable-seedlings']), 'See seedlings'],
             2 => [route('plants.index', ['category' => 'fruit-trees']), 'See fruit trees'],
             3 => [route('contact'), 'Talk to us'],
-            4 => [route('posts.index'), 'Read grower tips'],
+            4 => [route('plants.index', ['category' => 'fruit-trees']), 'See grafted fruit trees'],
             5 => [route('plants.index', ['category' => 'ornamentals-palms']), 'See ornamentals'],
         ];
 

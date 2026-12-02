@@ -20,7 +20,7 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('phone'))->toBe('+254 700 000 000')
         ->and(Setting::get('seeded:CategorySeeder'))->not->toBeNull()
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
-        ->and(Plant::count())->toBe(76)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 from the brief + 18 from the 1 Dec price list
+        ->and(Plant::count())->toBe(77)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 brief + 18 price list + purple passion
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
         ->and(Plant::has('images')->count())->toBe(40) // 33 + Hass Avocado + the two cypresses + Pixie orange, spinach, cabbage, sukuma (farm photos)
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
@@ -177,5 +177,6 @@ it('puts the farm photos first in the gallery without negative sort orders', fun
     $this->seed();
 
     expect(\App\Models\GalleryImage::min('sort_order'))->toBeGreaterThanOrEqual(0)
-        ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/farm/seedling-beds-1.webp');
+        ->and(\App\Models\GalleryImage::orderBy('sort_order')->value('path'))->toBe('site/farm/fruit-seedlings-shade-net.webp') // wide photo leads (2 Dec)
+        ->and(Setting::get('service_4_title'))->toBe('Tree grafting');
 });

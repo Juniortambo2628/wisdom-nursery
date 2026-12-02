@@ -132,7 +132,7 @@ it('shows plants as a grid by default, with a list view to switch to', function 
 
 it('shows the five services, each linking somewhere useful', function () {
     $this->get('/services')->assertOk()
-        ->assertSeeInOrder(['Seed propagation', 'Cuttings propagation', 'Agronomy support', 'Crop information', 'Ornamentals &amp; garden'], false)
+        ->assertSeeInOrder(['Seed propagation', 'Cuttings propagation', 'Agronomy support', 'Tree grafting', 'Ornamentals &amp; garden'], false)
         ->assertSee('category=fruit-trees', false)->assertSee(route('posts.index'), false);
     $this->get('/')->assertSee('>Services</a>', false);
 });
