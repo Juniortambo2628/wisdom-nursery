@@ -165,7 +165,7 @@ it('shows product codes, finds plants by code and puts the code on order lines',
     $this->get('/plants/cabbage')->assertSee('Product code: CAB-08-VG');
     $this->get('/plants?q=CAB-08')->assertSee('Cabbage')->assertDontSee('Swiss Cheese Plant');
     config()->set('nursery.whatsapp', '0712 345 678'); // CI has no number, which hides WhatsApp links
-    expect(urldecode((string) \App\Support\WhatsApp::forPlant($cabbage)))->toContain('Cabbage (CAB-08-VG)');
+    expect(urldecode((string) \App\Support\WhatsApp::forPlant($cabbage)))->toContain('Cabbage Gloria F1 (CAB-08-VG)');
 });
 
 it('says Wisdom Propagation Nursery', function () {
@@ -193,4 +193,10 @@ it('points the header at the quote list and sends cart visitors to quotes while 
     \App\Models\Setting::put('show_prices', '1');
     $this->get('/cart')->assertOk();
     $this->get('/plants')->assertSee('aria-label="Cart, 0 items"', false);
+});
+
+it('adds the nursery photos and plants Aldo sent on 8 December', function () {
+    $this->get('/plants?view=list')->assertOk()->assertSee('Thika Palm')->assertSee('Royal Palm')
+        ->assertSee('Washingtonia Palm')->assertSee('Thuja Cypress')->assertSee('Peace Lily')->assertSee('Cabbage Gloria F1');
+    expect(\App\Models\Plant::where('slug', 'courgette')->first()->images()->first()->path)->toBe('plants/nursery/courgette.webp');
 });

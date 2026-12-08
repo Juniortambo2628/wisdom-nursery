@@ -20,9 +20,9 @@ it('runs every content seeder once and is safe to re-run on each deploy', functi
         ->and(Setting::get('phone'))->toBe('+254 700 000 000')
         ->and(Setting::get('seeded:CategorySeeder'))->not->toBeNull()
         ->and(Setting::get('seeded:PlantImportSeeder'))->not->toBeNull()
-        ->and(Plant::count())->toBe(77)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 brief + 18 price list + purple passion
+        ->and(Plant::count())->toBe(82)                       // 33 + 4 grafted fruit + 13 veg trays + 2 cypress + 6 brief + 18 price list + purple passion + 5 from Aldo's 8 Dec photos
         ->and(Plant::where('is_featured', true)->count())->toBe(6) // incl. Italian and Lemon Cypress
-        ->and(Plant::has('images')->count())->toBe(72) // 42 + 13 (batch 1) + 7 (batch 2) + 9 (batch 3) + Apple Mango
+        ->and(Plant::has('images')->count())->toBe(77) // 42 + 13 (batch 1) + 7 (batch 2) + 9 (batch 3) + Apple Mango + 5 new (8 Dec)
         ->and(Setting::get('image_hero'))->toBe('site/brand/header-services.webp') // generated brand set (30 Nov)
         ->and(\App\Models\GalleryImage::whereNull('path')->count())->toBe(0);
 });
