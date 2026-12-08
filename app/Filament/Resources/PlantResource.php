@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\Availability;
 use App\Enums\SoldAs;
+use App\Filament\Forms\MediaPicker;
 use App\Filament\Resources\PlantResource\Pages;
 use App\Models\Plant;
 use App\Support\QrLabels;
@@ -60,7 +61,7 @@ class PlantResource extends Resource
             Forms\Components\Section::make('Photos')->schema([
                 Forms\Components\Repeater::make('images')->relationship()->orderColumn('sort_order')->grid(3)->defaultItems(0)
                     ->schema([
-                        \App\Filament\Forms\MediaPicker::attach(Forms\Components\FileUpload::make('path')->hiddenLabel()->image()->disk('public')->directory('plants')->maxSize(12288)->required()),
+                        MediaPicker::attach(Forms\Components\FileUpload::make('path')->hiddenLabel()->image()->disk('public')->directory('plants')->maxSize(12288)->required()),
                         Forms\Components\TextInput::make('alt')->placeholder('What the photo shows'),
                     ]),
             ]),
@@ -102,12 +103,17 @@ class PlantResource extends Resource
             ->bulkActions([
                 Tables\Actions\BulkAction::make('qr_labels')->label('Print QR labels')->icon('heroicon-o-qr-code')
                     ->action(fn (Collection $records) => response()->streamDownload(
-                        fn () => print(QrLabels::pdf($records->sortBy('name')->values())),
+                        fn () => print (QrLabels::pdf($records->sortBy('name')->values())),
                         'wisdom-nursery-qr-labels.pdf'
                     ))->deselectRecordsAfterCompletion(),
                 Tables\Actions\BulkAction::make('hide')->label('Hide from site')->icon('heroicon-o-eye-slash')->color('gray')
                     ->action(fn (Collection $records) => $records->each->update(['is_active' => false])),
             ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [PlantResource\RelationManagers\PricePresetsRelationManager::class];
     }
 
     public static function getPages(): array

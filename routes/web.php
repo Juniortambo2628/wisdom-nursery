@@ -3,11 +3,14 @@
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\QuotePayController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\StockAlertController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,9 +43,19 @@ Route::get('/quote', [QuoteController::class, 'show'])->name('quote.show');
 Route::post('/quote/items', [QuoteController::class, 'setItem'])->name('quote.items');
 Route::post('/quote', [QuoteController::class, 'store'])->middleware('throttle:forms')->name('quote.store');
 
+// OKJT Commerce: a sent quote's own page (its link is the secret).
+Route::prefix('q/{token}')->name('commerce.pay.')->group(function () {
+    Route::get('/', [QuotePayController::class, 'show'])->name('show');
+    Route::post('/pay', [QuotePayController::class, 'start'])->middleware('throttle:quote-pay')->name('start');
+    Route::get('/status', [QuotePayController::class, 'status'])->middleware('throttle:60,1')->name('status');
+    Route::post('/code', [QuotePayController::class, 'code'])->middleware('throttle:forms')->name('code');
+    Route::get('/quote.pdf', [QuotePayController::class, 'pdf'])->middleware('throttle:20,1')->name('pdf');
+    Route::get('/invoice.pdf', [QuotePayController::class, 'invoice'])->middleware('throttle:20,1')->name('invoice');
+});
+
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:forms')->name('contact.store');
 Route::post('/plants/{plant:slug}/notify', [StockAlertController::class, 'store'])->middleware('throttle:forms')->name('plants.notify');
 
-Route::get('/robots.txt', [\App\Http\Controllers\SeoController::class, 'robots']);
-Route::get('/sitemap.xml', [\App\Http\Controllers\SeoController::class, 'sitemap'])->name('sitemap');
-Route::get('/health', \App\Http\Controllers\HealthController::class)->middleware('throttle:30,1')->name('health');
+Route::get('/robots.txt', [SeoController::class, 'robots']);
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/health', HealthController::class)->middleware('throttle:30,1')->name('health');

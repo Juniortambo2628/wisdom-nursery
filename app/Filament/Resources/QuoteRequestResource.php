@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources;
 
+use App\Commerce\Models\Quote;
+use App\Commerce\Services\QuoteBuilder;
 use App\Enums\QuoteStatus;
 use App\Filament\Resources\QuoteRequestResource\Pages;
 use App\Models\QuoteRequest;
@@ -66,12 +68,34 @@ class QuoteRequestResource extends Resource
             ])
             ->filters([Tables\Filters\SelectFilter::make('status')->options(self::statusOptions())])
             ->actions([
+                self::buildQuoteAction(Tables\Actions\Action::make('build_quote')),
                 Tables\Actions\EditAction::make()->label('Open'),
                 Tables\Actions\Action::make('call')->icon('heroicon-o-phone')->color('gray')->iconButton()->url(fn (QuoteRequest $r) => 'tel:+'.$r->phone),
                 Tables\Actions\Action::make('whatsapp')->icon('heroicon-o-chat-bubble-left-right')->color('success')->iconButton()
                     ->url(fn (QuoteRequest $r) => 'https://wa.me/'.$r->phone.'?text='.rawurlencode("Hello {$r->name}, thank you for your quote request Q-{$r->id} to Wisdom Propagation Nursery. "))
                     ->openUrlInNewTab(),
             ]);
+    }
+
+    /** "Build quote": a draft priced from the plants' presets, or the quote already made for this request. */
+    public static function buildQuoteAction($action)
+    {
+        return $action
+            ->label(fn (QuoteRequest $r) => self::quoteFor($r) ? 'Open quote' : 'Build quote')
+            ->icon('heroicon-o-calculator')->color('primary')
+            ->action(function (QuoteRequest $r) {
+                $quote = self::quoteFor($r) ?? app(QuoteBuilder::class)->draft(
+                    ['name' => $r->name, 'phone' => $r->phone, 'email' => $r->email, 'organisation' => $r->organisation, 'location' => $r->location],
+                    $r->items()->with('plant.pricePresets')->get()->map(fn ($i) => ['sellable' => $i->plant, 'description' => $i->plant_name, 'quantity' => $i->quantity]),
+                    $r, auth()->id());
+
+                return redirect(QuoteResource::getUrl('edit', ['record' => $quote]));
+            });
+    }
+
+    public static function quoteFor(QuoteRequest $r): ?Quote
+    {
+        return Quote::query()->where('source_type', $r->getMorphClass())->where('source_id', $r->id)->latest('id')->first();
     }
 
     public static function canCreate(): bool

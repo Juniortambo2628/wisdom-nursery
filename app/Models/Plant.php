@@ -2,8 +2,12 @@
 
 namespace App\Models;
 
+use App\Commerce\Contracts\HasPricePresets;
+use App\Commerce\Contracts\Sellable;
+use App\Commerce\Tax\TaxClass;
 use App\Enums\Availability;
 use App\Enums\SoldAs;
+use App\Jobs\NotifyBackInStock;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,9 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class Plant extends Model
+class Plant extends Model implements Sellable
 {
-    use HasFactory;
+    use HasFactory, HasPricePresets;
 
     protected $guarded = [];
 
@@ -40,7 +44,7 @@ class Plant extends Model
             }
             $before = (clone $plant)->setRawAttributes($plant->getRawOriginal());
             if (! $before->isBuyable() && $plant->isBuyable() && $plant->stockAlerts()->whereNull('notified_at')->exists()) {
-                \App\Jobs\NotifyBackInStock::dispatch($plant);
+                NotifyBackInStock::dispatch($plant);
             }
         });
     }
@@ -147,5 +151,37 @@ class Plant extends Model
         }
 
         return $this->availability->label();
+    }
+
+    // OKJT Commerce (Sellable): prices in cents.
+
+    public function sellableName(): string
+    {
+        return $this->name;
+    }
+
+    public function sellableCode(): ?string
+    {
+        return $this->code;
+    }
+
+    public function sellableUnit(): ?string
+    {
+        return match ($this->sold_as) {
+            SoldAs::Seedling => 'per seedling',
+            SoldAs::Tray => $this->set_size ? 'per tray of '.number_format($this->set_size) : 'per tray',
+            SoldAs::Grafted => 'per grafted plant',
+            default => 'per plant',
+        };
+    }
+
+    public function sellableUnitPrice(): ?int
+    {
+        return $this->price > 0 ? $this->price * 100 : null;
+    }
+
+    public function sellableTaxClass(): ?TaxClass
+    {
+        return null; // the nursery's default (Site settings), until the accountant sets classes per plant
     }
 }

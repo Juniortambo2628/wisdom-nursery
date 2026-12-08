@@ -2,6 +2,8 @@
 
 namespace App\Filament\Pages;
 
+use App\Commerce\Tax\TaxClass;
+use App\Filament\Forms\MediaPicker;
 use App\Models\Setting;
 use Filament\Actions\Action;
 use Filament\Forms;
@@ -133,7 +135,7 @@ class SiteSettings extends Page implements HasForms
                         'Services page: the five cards (tall photos work best)' => collect(range(1, 5))
                             ->mapWithKeys(fn ($i) => ["service_{$i}_image" => ($i).'. '.(setting("service_{$i}_title") ?: "Service {$i}")])->all(),
                     ])->map(fn ($slots, $heading) => Forms\Components\Section::make($heading)->collapsible()->columns(['default' => 1, 'sm' => 2, 'lg' => 3])
-                        ->schema(collect($slots)->map(fn ($label, $key) => \App\Filament\Forms\MediaPicker::attach(Forms\Components\FileUpload::make($key)->label($label)
+                        ->schema(collect($slots)->map(fn ($label, $key) => MediaPicker::attach(Forms\Components\FileUpload::make($key)->label($label)
                             ->image()->disk('public')->directory('site')->maxSize(12288)))->values()->all()))->values()->all(),
                 ]),
                 Forms\Components\Tabs\Tab::make('Services')->schema(collect(range(1, 5))->map(fn ($i) => Forms\Components\Fieldset::make("Service {$i} (photo: Photos tab)")->columns(3)->schema([
@@ -156,6 +158,17 @@ class SiteSettings extends Page implements HasForms
                         Forms\Components\Textarea::make("about_focus_{$i}_text")->label("Box {$i} text")->rows(2),
                     ])->all()),
                 ]),
+                Forms\Components\Tabs\Tab::make('Quotes and tax')->columns(2)->schema([
+                    Forms\Components\Toggle::make('commerce_vat_registered')->label('The nursery is VAT-registered')
+                        ->helperText('Only then can staff switch "Include taxes" on a quote. Confirm with the accountant.')->columnSpanFull(),
+                    $t('commerce_kra_pin', 'Nursery KRA PIN')->maxLength(20)->helperText('Printed on quotes and invoices.'),
+                    Forms\Components\Select::make('commerce_default_tax_class')->label('Usual tax class for plants')
+                        ->options(TaxClass::options())->placeholder('Zero-rated (default)')
+                        ->helperText('Seedlings are likely zero-rated; the accountant to confirm.'),
+                    Forms\Components\TextInput::make('commerce_quote_valid_days')->label('Quotes valid for (days)')->numeric()->minValue(1)->maxValue(90)->placeholder('7'),
+                    Forms\Components\Textarea::make('commerce_quote_terms')->label('Terms printed on quotes')->rows(3)->columnSpanFull()
+                        ->placeholder('Plants are reserved once the quote is paid.'),
+                ]),
             ]),
         ]);
     }
@@ -169,6 +182,7 @@ class SiteSettings extends Page implements HasForms
         $state['phones'] = json_encode($phones, JSON_UNESCAPED_UNICODE);
         $state['phone'] = $phones[0]['number'] ?? null; // main number, kept for anything that reads one
         $state['show_prices'] = ! empty($state['show_prices']) ? '1' : '0';
+        $state['commerce_vat_registered'] = ! empty($state['commerce_vat_registered']) ? '1' : '0';
         foreach ($state as $key => $value) {
             Setting::put($key, $value);
         }

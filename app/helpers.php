@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Setting;
+use App\Support\ImageOptimizer;
+use Illuminate\Support\Facades\Storage;
 
 if (! function_exists('setting')) {
     /** Site setting from the `settings` table (placeholders show as [bracketed] text). */
@@ -18,13 +20,24 @@ if (! function_exists('ksh')) {
     }
 }
 
+if (! function_exists('money')) {
+    /** Cents to "KSh 1,600" (or "KSh 1,600.50" when there are cents). */
+    function money(int|float|null $cents, bool $withCurrency = true): string
+    {
+        $cents = (int) round((float) $cents);
+        $value = number_format($cents / 100, $cents % 100 === 0 ? 0 : 2);
+
+        return $withCurrency ? 'KSh '.$value : $value;
+    }
+}
+
 if (! function_exists('site_image')) {
     /** URL of a site photo stored in settings (e.g. "image_hero"), or null to show the labelled placeholder. */
     function site_image(string $key): ?string
     {
         $path = setting($key);
 
-        return $path ? \Illuminate\Support\Facades\Storage::disk('public')->url($path) : null;
+        return $path ? Storage::disk('public')->url($path) : null;
     }
 }
 
@@ -36,6 +49,7 @@ if (! function_exists('site_image_srcset')) {
         if (! $path) {
             return null;
         }
+
         return media_srcset($path);
     }
 }
@@ -78,10 +92,10 @@ if (! function_exists('media_srcset')) {
         if (blank($path)) {
             return null;
         }
-        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $disk = Storage::disk('public');
         $sources = [];
-        foreach (\App\Support\ImageOptimizer::VARIANTS as $name => $width) {
-            $variant = \App\Support\ImageOptimizer::variant($path, $name);
+        foreach (ImageOptimizer::VARIANTS as $name => $width) {
+            $variant = ImageOptimizer::variant($path, $name);
             if ($disk->exists($variant)) {
                 $sources[$width] = $disk->url($variant).' '.$width.'w';
             }
@@ -90,7 +104,7 @@ if (! function_exists('media_srcset')) {
             return null;
         }
         ksort($sources);
-        $sources[] = $disk->url($path).' '.\App\Support\ImageOptimizer::MAX.'w';
+        $sources[] = $disk->url($path).' '.ImageOptimizer::MAX.'w';
 
         return implode(', ', $sources);
     }

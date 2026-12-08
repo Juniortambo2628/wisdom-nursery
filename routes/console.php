@@ -34,3 +34,6 @@ Schedule::command('backup:monitor')->dailyAt('08:00');
 Schedule::command('model:prune')->daily();               // notification logs older than a year
 Schedule::command('queue:prune-failed --hours=720')->daily();
 Schedule::command('auth:clear-resets')->daily();
+
+// OKJT Commerce: quote reminders the day before expiry, and expiry itself.
+Schedule::command('commerce:quotes')->dailyAt('08:05')->withoutOverlapping();
