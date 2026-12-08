@@ -26,6 +26,8 @@
         </section>
     @endif
 
+    {{-- Shown only while team members are switched on in the dashboard (hidden at the client's request, Dec 2026). --}}
+    @if ($team->isNotEmpty())
     <section class="container-page py-20 lg:py-28">
         <x-section-heading title="Meet the team">
             <x-slot:action><p class="text-ink/70">{{ $team->count() }} people · one nursery</p></x-slot:action>
@@ -40,6 +42,7 @@
             @endforeach
         </ul>
     </section>
+    @endif
 
     @include('partials.commitment')
 

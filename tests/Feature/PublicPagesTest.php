@@ -120,7 +120,7 @@ it('shows a plant from the chosen category in the plants page photo', function (
 it('has a Home link and shows the paybill with its account number', function () {
     $this->get('/about')->assertSee('>Home</a>', false)
         ->assertSee('Paybill <strong>303030</strong>, account <strong>2043089423</strong>', false)
-        ->assertSee('What we grow')->assertSee('Kilimanjaro Greenhouse')->assertSee('Jacob Malonza');
+        ->assertSee('What we grow')->assertSee('Kilimanjaro Greenhouse')->assertDontSee('Jacob Malonza'); // team hidden (Dec 2026)
 });
 
 it('shows plants as a grid by default, with a list view to switch to', function () {
@@ -199,4 +199,12 @@ it('adds the nursery photos and plants Aldo sent on 8 December', function () {
     $this->get('/plants?view=list')->assertOk()->assertSee('Thika Palm')->assertSee('Royal Palm')
         ->assertSee('Washingtonia Palm')->assertSee('Thuja Cypress')->assertSee('Peace Lily')->assertSee('Cabbage Gloria F1');
     expect(\App\Models\Plant::where('slug', 'courgette')->first()->images()->first()->path)->toBe('plants/nursery/courgette.webp');
+});
+
+it('leaves the team section off the About page while team members are switched off', function () {
+    $this->get('/about')->assertOk()->assertDontSee('Meet the team');
+    expect(\App\Models\TeamMember::count())->toBe(20); // kept in the dashboard
+
+    \App\Models\TeamMember::query()->update(['is_active' => true]);
+    $this->get('/about')->assertSee('Meet the team');
 });
