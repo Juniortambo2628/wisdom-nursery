@@ -15,6 +15,7 @@
         "filament/filament": "^3.2",
         "laravel/framework": "^12.60",
         "laravel/tinker": "^2.10",
+        "okjt/laravel-kit": "^0.33",
         "spatie/laravel-backup": "^9.0"
     },
     "require-dev": {
@@ -81,5 +82,11 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": {
+        "okjt-kit": {
+            "type": "vcs",
+            "url": "https://github.com/Juniortambo2628/okjt-laravel-kit"
+        }
+    }
 }
