@@ -25,6 +25,10 @@
 }
 
 @layer components {
+    /* Delivery pin on the quote page's map (resources/js/location-picker.js). */
+    .map-pin span { @apply block h-7 w-7 rounded-full rounded-bl-none border-[3px] border-white bg-leaf shadow-lg; transform: rotate(-45deg); }
+    .leaflet-container { @apply font-sans; }
+
     /* Page container: full width with 16px gutters on phones, 1440px / 72px side padding on desktop. */
     .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-8 lg:px-gutter; }
 

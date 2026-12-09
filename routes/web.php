@@ -49,6 +49,7 @@ Route::prefix('q/{token}')->name('commerce.pay.')->group(function () {
     Route::post('/pay', [QuotePayController::class, 'start'])->middleware('throttle:quote-pay')->name('start');
     Route::get('/status', [QuotePayController::class, 'status'])->middleware('throttle:60,1')->name('status');
     Route::post('/code', [QuotePayController::class, 'code'])->middleware('throttle:forms')->name('code');
+    Route::post('/delivery', [QuotePayController::class, 'delivery'])->middleware('throttle:20,1')->name('delivery');
     Route::get('/quote.pdf', [QuotePayController::class, 'pdf'])->middleware('throttle:20,1')->name('pdf');
     Route::get('/invoice.pdf', [QuotePayController::class, 'invoice'])->middleware('throttle:20,1')->name('invoice');
 });

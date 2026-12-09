@@ -26,12 +26,13 @@
                         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mpesa text-white"><x-glyph name="check" class="h-6 w-6" /></span>
                         <div>
                             <h2 class="text-2xl">Thank you, {{ $first }}!</h2>
-                            <p class="mt-2 text-ink/80">We've received your payment for quote {{ $quote->number }}@if ($quote->invoice?->payment_reference) (M-Pesa {{ $quote->invoice->payment_reference }})@endif. We'll be in touch about collection or delivery.</p>
+                            <p class="mt-2 text-ink/80">We've received your payment for quote {{ $quote->number }}@if ($quote->invoice?->payment_reference) (M-Pesa {{ $quote->invoice->payment_reference }})@endif. Your invoice is in your email too.</p>
                             @if ($quote->invoice)
                                 <a href="{{ route('commerce.pay.invoice', $quote->pay_token) }}" class="btn-dark mt-5 inline-flex">Download invoice {{ $quote->invoice->number }}</a>
                             @endif
                         </div>
                     </div>
+                    @include('pages.partials.quote-delivery')
                 @elseif ($closed)
                     <div class="rounded-2xl bg-mist p-5 sm:p-6" role="status">
                         <h2 class="text-2xl">This quote can't be paid any more</h2>

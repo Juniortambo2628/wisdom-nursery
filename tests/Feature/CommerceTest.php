@@ -17,10 +17,12 @@ use App\Filament\Resources\QuoteResource\Pages\EditQuote;
 use App\Filament\Resources\QuoteResource\Pages\ListQuotes;
 use App\Jobs\SendAlert;
 use App\Mail\InvoiceReady;
+use App\Mail\QuoteDeliveryReceived;
 use App\Mail\QuoteReady;
 use App\Mail\QuoteRequestReceived;
 use App\Models\AlertRecipient;
 use App\Models\Plant;
+use App\Models\QuoteDelivery;
 use App\Models\QuoteRequest;
 use App\Models\Setting;
 use App\Models\User;
@@ -233,4 +235,41 @@ it('saves M-Pesa details from the setup page, encrypted', function () {
     $row = MpesaAccount::forApp();
     expect($row->consumer_secret)->toBe('sec')->and($row->passkey)->toBe('pk')
         ->and(DB::table('okjt_mpesa_accounts')->value('passkey'))->not->toBe('pk');
+});
+
+it('takes delivery details with a map pin after payment, emails the customer and alerts the team', function () {
+    AlertRecipient::create(['name' => 'Aldo', 'phone' => '254700000001', 'email' => 'aldo@example.com', 'channels' => ['sms', 'email']]);
+    $quote = sentQuote();
+    $this->get("/q/{$quote->pay_token}")->assertDontSee('How would you like to get your plants?');
+    $this->post("/q/{$quote->pay_token}/delivery", ['fulfilment' => 'collect', 'contact_phone' => '0712345678'])->assertForbidden();
+
+    app(QuotePayments::class)->markPaid($quote, 5000, 'mpesa_manual', 'SKL4H7ABCD');
+    $this->get("/q/{$quote->pay_token}")->assertSee('How would you like to get your plants?')->assertSee('Find the place');
+
+    $this->post("/q/{$quote->pay_token}/delivery", ['fulfilment' => 'delivery', 'contact_phone' => '0712345678'])->assertSessionHasErrors('latitude');
+    $this->post("/q/{$quote->pay_token}/delivery", ['fulfilment' => 'delivery', 'latitude' => 51.5, 'longitude' => -0.12, 'contact_phone' => '0712345678'])->assertSessionHasErrors('latitude');
+
+    $this->post("/q/{$quote->pay_token}/delivery", [
+        'fulfilment' => 'delivery', 'latitude' => -1.3615, 'longitude' => 36.7426, 'place' => 'Langata, Nairobi',
+        'address_details' => 'Blue gate', 'contact_phone' => '0712 345 678', 'preferred_date' => now()->addDays(3)->toDateString(), 'notes' => 'Truck access',
+    ])->assertRedirect("/q/{$quote->pay_token}");
+
+    $delivery = QuoteDelivery::sole();
+    expect($delivery)->fulfilment->toBe('delivery')->contact_phone->toBe('254712345678')->latitude->toBe(-1.3615)
+        ->and($delivery->mapUrl())->toContain('-1.3615,36.7426');
+    Mail::assertQueued(QuoteDeliveryReceived::class, fn ($m) => $m->hasTo('mary@example.com'));
+    Queue::assertPushed(SendAlert::class, fn ($j) => $j->event === 'quote_delivery_details' && str_contains($j->body, 'Langata, Nairobi') && str_contains($j->body, 'google.com/maps'));
+    $this->get("/q/{$quote->pay_token}")->assertSee('Delivery details')->assertSee('Change details');
+
+    // Changing to collection clears the pin; once fulfilled it can't change.
+    $this->post("/q/{$quote->pay_token}/delivery", ['fulfilment' => 'collect', 'latitude' => -1.3, 'longitude' => 36.7, 'contact_phone' => '0712345678']);
+    expect(QuoteDelivery::sole())->fulfilment->toBe('collect')->latitude->toBeNull()->place->toBeNull();
+    $quote->update(['status' => QuoteStatus::Fulfilled]);
+    $this->post("/q/{$quote->pay_token}/delivery", ['fulfilment' => 'collect', 'contact_phone' => '0712345678'])->assertForbidden();
+    $this->get("/q/{$quote->pay_token}")->assertSee('Collection details')->assertDontSee('Change details');
+});
+
+it('links the invoice email to the delivery details step', function () {
+    $invoice = app(QuotePayments::class)->markPaid(sentQuote(), 5000, 'mpesa_manual', 'SKL4H7ABCD');
+    expect((new InvoiceReady($invoice))->render())->toContain('Add delivery details')->toContain($invoice->quote->payUrl());
 });

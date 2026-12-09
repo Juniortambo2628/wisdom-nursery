@@ -29,11 +29,11 @@ Sample values for review: `WN-1042`, `KSh 5,100`, `SKL4H7XXXX`, `Jane Wanjiru 07
 📋 New quote request {{1}}
 From: {{2}}
 Plants: {{3}}
-Deliver to: {{4}}
+Email: {{4}}
 Open quote: {{5}}
 ```
 
-Sample values: `Q-207`, `St. Mary's School 0722 000 000`, `2,000 × Grevillea Robusta`, `Kitui`,
+Sample values: `Q-207`, `St. Mary's School 0722 000 000`, `2,000 × Grevillea Robusta`, `office@stmarys.sc.ke`,
 `https://nursery.wisdomcapital.co.ke/admin/quote-requests/207/edit`
 
 ## Switching on

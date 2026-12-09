@@ -46,6 +46,7 @@ class AlertMessages
             "NEW QUOTE Q-{$quote->id}",
             trim($quote->name.($quote->organisation ? " ({$quote->organisation})" : '')).', '.Phone::display($quote->phone),
             ...$quote->items->map(fn ($i) => number_format($i->quantity)." × {$i->plant_name}")->all(),
+            $quote->email ? "Email: {$quote->email}" : null,
             $quote->location ? "Deliver to: {$quote->location}" : null,
             $quote->notes ? 'Notes: '.$quote->notes : null,
             'Open quote: '.url('/admin/quote-requests/'.$quote->id.'/edit'),
@@ -58,7 +59,7 @@ class AlertMessages
             "Q-{$quote->id}",
             trim($quote->name.($quote->organisation ? " ({$quote->organisation})" : '')).' '.Phone::display($quote->phone),
             $quote->items->map(fn ($i) => number_format($i->quantity)." × {$i->plant_name}")->implode(', '),
-            $quote->location ?: '-',
+            $quote->email ?: '-',
             url('/admin/quote-requests/'.$quote->id.'/edit'),
         ];
     }

@@ -10,6 +10,7 @@ use App\Commerce\Tax\TaxClass;
 use App\Commerce\Tax\TaxEngine;
 use App\Filament\Resources\QuoteResource\Pages;
 use App\Models\Plant;
+use App\Models\QuoteDelivery;
 use App\Support\Phone;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -67,6 +68,22 @@ class QuoteResource extends Resource
                 Forms\Components\TextInput::make('customer_kra_pin')->label('Customer KRA PIN')->maxLength(20)->helperText('For business buyers who need it on the invoice.'),
                 Forms\Components\TextInput::make('location')->label('Deliver to')->maxLength(255),
             ]),
+
+            Forms\Components\Section::make('Delivery details')->description('Given by the customer on the quote page after paying.')
+                ->visible(fn (?Quote $record) => $record && QuoteDelivery::forQuote($record))
+                ->schema([
+                    Forms\Components\Placeholder::make('delivery')->hiddenLabel()->content(function (?Quote $record) {
+                        $d = QuoteDelivery::forQuote($record);
+
+                        return new HtmlString(implode('<br>', array_filter([
+                            '<strong>'.e($d->summary()).'</strong>',
+                            $d->place ? e($d->place) : null,
+                            $d->mapUrl() ? '<a href="'.e($d->mapUrl()).'" target="_blank" rel="noopener" style="text-decoration:underline">Open the pin in Google Maps</a>' : null,
+                            $d->notes ? 'Notes: '.nl2br(e($d->notes)) : null,
+                            '<span style="opacity:.7">Updated '.e($d->updated_at->format('j M Y H:i')).'</span>',
+                        ])));
+                    }),
+                ]),
 
             Forms\Components\Section::make('Items')->schema([
                 Forms\Components\Repeater::make('lines')->relationship()->orderColumn('sort')->hiddenLabel()
