@@ -15,6 +15,6 @@
     'footer' => 'Prices are in Kenya shillings. '.($settings->quoteTerms() ?? 'Plants are reserved once the quote is paid.'),
     'slot' => new \Illuminate\Support\HtmlString(
         ($quote->notes ? '<div class="box"><div class="label">Notes</div>'.nl2br(e($quote->notes)).'</div>' : '')
-        .($qr ? '<div class="box"><table style="width:100%"><tr><td style="width:34mm"><img class="qr" src="'.$qr.'" alt=""></td><td style="vertical-align:middle"><div class="label">Pay with M-Pesa</div>Scan the code or open <strong>'.e($quote->payUrl()).'</strong>, enter your M-Pesa number and confirm the prompt on your phone. Amount: <strong>'.e(ksh($quote->payableAmount())).'</strong>.</td></tr></table></div>' : '')
+        .($qr ? '<div class="box"><table style="width:100%"><tr><td style="width:34mm"><img class="qr" src="'.$qr.'" alt=""></td><td style="vertical-align:middle"><div class="label">Pay with M-Pesa</div>Scan the code or <a href="'.e($quote->payUrl()).'" style="color:#123524;font-weight:bold">open your quote page</a> on '.e(parse_url(config('app.url'), PHP_URL_HOST) ?: 'our website').', enter your M-Pesa number and confirm the prompt on your phone. Amount: <strong>'.e(ksh($quote->payableAmount())).'</strong>.</td></tr></table></div>' : '')
     ),
 ])
