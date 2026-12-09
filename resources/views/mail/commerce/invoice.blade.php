@@ -1,14 +1,16 @@
 @extends('mail.commerce._layout')
+@section('preheader', 'We received '.money($invoice->amount_paid).'. Your invoice '.$invoice->number.' is attached.')
+@section('eyebrow', 'Invoice '.$invoice->number)
+@section('headline', 'Payment received.')
+@section('accent', 'Thank you.')
 @section('body')
-    <p>Hello {{ strtok($invoice->customer_name, ' ') }},</p>
-    <p>We've received your payment of <strong>{{ money($invoice->amount_paid) }}</strong>{{ $invoice->payment_reference ? ' (M-Pesa '.$invoice->payment_reference.')' : '' }}. Thank you.</p>
-    <p>Your invoice <strong>{{ $invoice->number }}</strong> is attached.</p>
+    <p style="margin:0 0 16px;">Hello {{ strtok($invoice->customer_name, ' ') }},</p>
+    <p style="margin:0 0 16px;">We've received your payment of <strong>{{ money($invoice->amount_paid) }}</strong>{{ $invoice->payment_reference ? ' (M-Pesa '.$invoice->payment_reference.')' : '' }}. Your invoice <strong>{{ $invoice->number }}</strong> is attached.</p>
     @if ($invoice->quote)
-        <p>Next, tell us whether you'll collect at the nursery or where to deliver. It takes a minute on the map:</p>
-        <p style="text-align:center;margin:24px 0;">
-            <a href="{{ $invoice->quote->payUrl() }}" style="background:#2D6A3E;color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:bold;display:inline-block;">Add delivery details</a>
-        </p>
+        <p style="margin:0;">Next, tell us whether you'll collect at the nursery or where to deliver. It takes a minute on the map.</p>
+        @include('mail.partials.button', ['url' => $invoice->quote->payUrl(), 'label' => 'Add delivery details'])
+        @include('mail.partials.steps', ['current' => 4])
     @else
-        <p>We'll be in touch about collection or delivery.</p>
+        <p style="margin:0;">We'll be in touch about collection or delivery.</p>
     @endif
 @endsection

@@ -67,7 +67,10 @@ class SendAlert implements ShouldQueue
                     $log($whatsapp->name() === 'log' ? 'logged' : 'sent', $id);
                 })(),
                 'email' => (function () use ($log) {
-                    Mail::raw($this->body, fn ($m) => $m->to($this->recipient)->subject($this->emailSubject ?? 'Wisdom Propagation Nursery alert'));
+                    $subject = $this->emailSubject ?? 'Wisdom Propagation Nursery alert';
+                    // Branded HTML with the same words as plain text, for any client that prefers it.
+                    Mail::send(['html' => 'mail.alert', 'raw' => $this->body], ['heading' => $subject, 'body' => $this->body],
+                        fn ($m) => $m->to($this->recipient)->subject($subject));
                     $log('sent');
                 })(),
             };

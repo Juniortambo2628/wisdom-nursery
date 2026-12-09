@@ -1,26 +1,22 @@
 @extends('mail.commerce._layout')
+@section('preheader', $reminder ? "Your quote {$quote->number} expires on ".$quote->valid_until?->format('j F').'.' : "Your quote {$quote->number} is ready: ".money($quote->total).'. Pay with M-Pesa in a minute.')
+@section('eyebrow', 'Quote '.$quote->number)
+@section('headline', $reminder ? 'Your quote expires soon.' : 'Your quote is ready.')
+@section('accent', $reminder ? 'Pay by '.$quote->valid_until?->format('j F').'.' : 'Pay in a minute.')
 @section('body')
-    <p>Hello {{ strtok($quote->customer_name, ' ') }},</p>
+    <p style="margin:0 0 16px;">Hello {{ strtok($quote->customer_name, ' ') }},</p>
     @if ($reminder)
-        <p>A reminder that your quote <strong>{{ $quote->number }}</strong> expires on <strong>{{ $quote->valid_until?->format('l j F') }}</strong>. Pay before then to reserve your plants.</p>
+        <p style="margin:0 0 16px;">A reminder that your quote <strong>{{ $quote->number }}</strong> expires on <strong>{{ $quote->valid_until?->format('l j F') }}</strong>. Pay before then to reserve your plants.</p>
     @else
-        <p>Here is your quote <strong>{{ $quote->number }}</strong>. The PDF is attached.</p>
+        <p style="margin:0 0 16px;">Here is your quote <strong>{{ $quote->number }}</strong>. The PDF is attached.</p>
     @endif
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:12px 0;font-size:14px;">
-        @foreach ($quote->lines as $line)
-            <tr>
-                <td style="padding:6px 0;border-bottom:1px solid #E3EAE1;">{{ number_format($line->quantity) }} × {{ $line->description }}</td>
-                <td style="padding:6px 0;border-bottom:1px solid #E3EAE1;text-align:right;white-space:nowrap;">{{ money($line->line_subtotal) }}</td>
-            </tr>
-        @endforeach
-        @foreach ($quote->tax_breakdown ?? [] as $t)
-            <tr><td style="padding:6px 0;">{{ $t['label'] }}</td><td style="padding:6px 0;text-align:right;">{{ money($t['tax']) }}</td></tr>
-        @endforeach
-        <tr><td style="padding:8px 0;font-weight:bold;">Total</td><td style="padding:8px 0;text-align:right;font-weight:bold;">{{ money($quote->total) }}</td></tr>
-    </table>
-    @if ($quote->notes)<p style="color:#5B6B60;">{!! nl2br(e($quote->notes)) !!}</p>@endif
-    <p style="text-align:center;margin:24px 0;">
-        <a href="{{ $quote->payUrl() }}" style="background:#2D6A3E;color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:bold;display:inline-block;">Pay {{ ksh($quote->payableAmount()) }} with M-Pesa</a>
-    </p>
-    <p style="font-size:13px;color:#5B6B60;">Valid until {{ $quote->valid_until?->format('j F Y') }}. Open the link, enter your M-Pesa number and confirm the prompt on your phone. Your invoice comes by email as soon as the payment goes through.</p>
+    @include('mail.partials.lines', [
+        'rows' => $quote->lines->map(fn ($l) => [number_format($l->quantity).' × '.$l->description, money($l->line_subtotal)]),
+        'extra' => collect($quote->tax_breakdown ?? [])->map(fn ($t) => [$t['label'], money($t['tax'])]),
+        'total' => money($quote->total),
+    ])
+    @if ($quote->notes)<p style="margin:0 0 16px;color:#4A5A50;">{!! nl2br(e($quote->notes)) !!}</p>@endif
+    @include('mail.partials.button', ['url' => $quote->payUrl(), 'label' => 'Pay '.ksh($quote->payableAmount()).' with M-Pesa', 'mpesa' => true])
+    <p style="margin:0;font-size:14px;color:#4A5A50;text-align:center;">Valid until {{ $quote->valid_until?->format('j F Y') }}. Open the link, enter your M-Pesa number and confirm the prompt on your phone. Your invoice comes by email as soon as the payment goes through.</p>
+    @include('mail.partials.steps', ['current' => 3])
 @endsection
