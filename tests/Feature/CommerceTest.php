@@ -61,12 +61,9 @@ function sentQuote(int $unitPriceCents = 5000, int $qty = 100): Quote
     return app(QuoteSender::class)->send($quote->refresh());
 }
 
-it('acknowledges a quote request by email at once, or by SMS without an email', function () {
+it('acknowledges a quote request by email at once', function () {
     $this->post('/quote', ['name' => 'Farm', 'phone' => '0712345678', 'email' => 'farm@example.com', 'plants' => 'Neem', 'quantity' => 500, '_ts' => time() - 10]);
     Mail::assertQueued(QuoteRequestReceived::class, fn ($m) => $m->hasTo('farm@example.com'));
-
-    $this->post('/quote', ['name' => 'School', 'phone' => '0722000000', 'plants' => 'Cypress', 'quantity' => 300, '_ts' => time() - 10]);
-    Queue::assertPushed(SendAlert::class, fn ($j) => $j->event === 'quote_acknowledged' && $j->recipient === '254722000000');
 });
 
 it('builds a draft quote from a request with starting prices from the presets', function () {

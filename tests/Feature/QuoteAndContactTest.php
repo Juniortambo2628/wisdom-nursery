@@ -16,7 +16,7 @@ it('sends a quote request from the quote list', function () {
     $this->post('/quote/items', ['plant_id' => $grevillea->id, 'qty' => 2000]);
     $this->get('/plants')->assertSee('Added to quote');
 
-    $this->post('/quote', ['name' => "St. Mary's School", 'phone' => '0722000000', 'location' => 'Kitui', '_ts' => time() - 10])
+    $this->post('/quote', ['name' => "St. Mary's School", 'phone' => '0722000000', 'email' => 'office@stmarys.test', '_ts' => time() - 10])
         ->assertSessionHas('quote_sent');
 
     $quote = QuoteRequest::with('items')->sole();
@@ -26,13 +26,19 @@ it('sends a quote request from the quote list', function () {
 });
 
 it('sends a quote request from the home band without a list', function () {
-    $this->post('/quote', ['name' => 'Farm', 'phone' => '0712345678', 'plants' => 'Neem seedlings', 'quantity' => 1500, '_ts' => time() - 10])
+    $this->post('/quote', ['name' => 'Farm', 'phone' => '0712345678', 'email' => 'farm@example.test', 'plants' => 'Neem seedlings', 'quantity' => 1500, '_ts' => time() - 10])
         ->assertSessionHas('quote_sent');
     expect(QuoteRequest::sole()->items->sole())->plant_name->toBe('Neem seedlings')->quantity->toBe(1500);
 });
 
 it('needs plants for a quote', function () {
-    $this->post('/quote', ['name' => 'X', 'phone' => '0712345678', '_ts' => time() - 10])->assertSessionHasErrors('plants');
+    $this->post('/quote', ['name' => 'X', 'phone' => '0712345678', 'email' => 'x@example.test', '_ts' => time() - 10])->assertSessionHasErrors('plants');
+});
+
+it('needs an email for a quote, so every step can be confirmed by email', function () {
+    $this->post('/quote', ['name' => 'X', 'phone' => '0712345678', 'plants' => 'Neem', '_ts' => time() - 10])->assertSessionHasErrors('email');
+    expect(QuoteRequest::count())->toBe(0);
+    $this->get('/quote')->assertSee('Tell us where to deliver')->assertDontSee('Deliver to');
 });
 
 it('stores contact messages', function () {

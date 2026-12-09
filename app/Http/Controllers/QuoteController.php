@@ -45,10 +45,8 @@ class QuoteController extends Controller
             $quote = QuoteRequest::create([
                 'name' => $data['name'],
                 'phone' => Phone::normalise($data['phone']),
-                'email' => $data['email'] ?? null,
+                'email' => $data['email'],
                 'organisation' => $data['organisation'] ?? null,
-                'location' => $data['location'] ?? null,
-                'notes' => $data['notes'] ?? null,
             ]);
 
             foreach ($lines as $line) {
@@ -66,6 +64,6 @@ class QuoteController extends Controller
         $list->clear();
 
         return back()->with('quote_sent', true)
-            ->with('status', "Thank you. We'll reply with prices and a ready date, usually the same day.");
+            ->with('status', "Thank you. We've emailed you a copy, and we'll reply with prices and a ready date, usually the same day.");
     }
 }

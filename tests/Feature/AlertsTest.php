@@ -39,7 +39,7 @@ it('alerts every active recipient on their channels when an order is paid', func
 
 it('alerts the team about a quote request', function () {
     Queue::fake();
-    $this->post('/quote', ['name' => 'School', 'phone' => '0712345678', 'plants' => 'Grevillea', 'quantity' => 2000, '_ts' => time() - 10]);
+    $this->post('/quote', ['name' => 'School', 'phone' => '0712345678', 'email' => 'school@example.test', 'plants' => 'Grevillea', 'quantity' => 2000, '_ts' => time() - 10]);
 
     Queue::assertPushed(SendAlert::class, fn ($j) => $j->event === 'quote_requested' && str_contains($j->body, '2,000 × Grevillea'));
 });
