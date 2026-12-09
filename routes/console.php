@@ -20,8 +20,8 @@ Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3 --backof
     ->everyMinute()
     ->withoutOverlapping(5);
 
-// Re-check STK payments whose callback never arrived (M-Pesa status query).
-Schedule::command('mpesa:reconcile')->everyTwoMinutes()->withoutOverlapping(5);
+// STK payments whose callback never arrived are re-checked every minute by
+// the OKJT kit's okjt:mpesa-reconcile, which it schedules itself.
 
 // Backups: daily database + uploads; retention per config/backup.php
 // (SLA 9.2: weekly backups kept 4 weeks).

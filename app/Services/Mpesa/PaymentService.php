@@ -10,21 +10,34 @@ use App\Models\Payment;
 use App\Models\Plant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Throwable;
+use Okjt\Kit\Payments\Mpesa\Mpesa;
+use Okjt\Kit\Payments\Mpesa\MpesaException;
+use Okjt\Kit\Payments\Mpesa\MpesaPayment;
+use Okjt\Kit\Payments\Mpesa\MpesaSettings;
 
 /**
  * Everything that changes a payment's state goes through here, so the STK
- * callback, the status query and a manual code confirmed in the dashboard
- * all behave the same way, and each payment is processed exactly once.
+ * outcome, a status query and a manual code confirmed in the dashboard all
+ * behave the same way, and each payment is processed exactly once.
+ *
+ * The prompt itself, M-Pesa's callback, its checks and the reconcile job
+ * are the OKJT kit's (Okjt\Kit\Payments\Mpesa, shared with quote payments);
+ * the kit's MpesaPaymentSettled event brings the outcome back here.
  */
 class PaymentService
 {
-    public function __construct(private Daraja $daraja) {}
+    public function __construct(private Mpesa $mpesa, private MpesaSettings $settings) {}
+
+    /** M-Pesa prompts can be sent: switched on, with keys and a paybill or till. */
+    public function isConfigured(): bool
+    {
+        return $this->settings->isOn() && $this->settings->isConfigured();
+    }
 
     /** Creates a payment and sends the STK prompt. Never throws: failures are stored on the payment. */
     public function requestStk(Order $order, string $phone): ?Payment
     {
-        if (! $this->daraja->isConfigured()) {
+        if (! $this->isConfigured()) {
             return null; // site runs with WhatsApp / till fallback until Daraja is approved
         }
 
@@ -36,12 +49,12 @@ class PaymentService
         ]);
 
         try {
-            $res = $this->daraja->stkPush($phone, $order->total, $order->number, 'Plants '.$order->number);
+            $prompt = $this->mpesa->start($phone, $order->total, $order->number, 'Plants '.$order->number, $payment, ['order' => $order->number]);
             $payment->update([
-                'checkout_request_id' => $res['CheckoutRequestID'],
-                'merchant_request_id' => $res['MerchantRequestID'] ?? null,
+                'checkout_request_id' => $prompt->checkout_request_id,
+                'merchant_request_id' => $prompt->merchant_request_id,
             ]);
-        } catch (Throwable $e) {
+        } catch (MpesaException $e) {
             Log::warning('STK push failed', ['order' => $order->number, 'error' => $e->getMessage()]);
             $payment->refresh()->update([
                 'status' => PaymentStatus::Failed,
@@ -164,21 +177,33 @@ class PaymentService
         });
     }
 
-    /** Asks Safaricom about an STK payment whose callback has not arrived. */
-    public function reconcile(Payment $payment): void
+    /** The kit's outcome for a prompt sent at checkout. */
+    public function settled(MpesaPayment $prompt): void
     {
-        if (! $payment->checkout_request_id || $payment->processed_at) {
+        $payment = $prompt->payable;
+        if (! $payment instanceof Payment) {
             return;
         }
+        $raw = $prompt->present();
 
-        $res = $this->daraja->query($payment->checkout_request_id);
-        if (! array_key_exists('ResultCode', $res)) {
-            return; // still processing, or a transient error: try again next run
+        if ($prompt->isPaid()) {
+            $this->markPaid($payment, $prompt->mpesa_receipt, $prompt->amount, $raw, 0, $prompt->result_desc);
+        } elseif ($prompt->result_desc === 'Amount mismatch') {
+            // A "paid" answer for another amount: the team checks it in the dashboard.
+            DB::transaction(function () use ($payment, $raw) {
+                $payment = Payment::whereKey($payment->id)->lockForUpdate()->first();
+                if (! $payment->processed_at) {
+                    $payment->update(['status' => PaymentStatus::PendingVerification, 'result_desc' => 'Amount mismatch: check the M-Pesa statement', 'raw_callback' => $raw, 'processed_at' => now()]);
+                }
+            });
+            Log::warning('M-Pesa amount mismatch', ['payment' => $payment->id]);
+        } elseif ($prompt->status !== MpesaPayment::PENDING) {
+            $code = match ($prompt->status) {
+                MpesaPayment::CANCELLED => 1032,
+                MpesaPayment::TIMED_OUT => 1037,
+                default => (int) ($prompt->result_code ?? -1),
+            };
+            $this->markFailed($payment, $code, $prompt->result_desc ?: 'Payment not completed', $raw);
         }
-
-        $code = (int) $res['ResultCode'];
-        $code === 0
-            ? $this->markPaid($payment, null, $payment->amount, null, 0, $res['ResultDesc'] ?? 'Confirmed by status query')
-            : $this->markFailed($payment, $code, $res['ResultDesc'] ?? 'Payment not completed');
     }
 }

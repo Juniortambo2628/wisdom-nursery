@@ -7,6 +7,11 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * The old callback address, for prompts sent before checkout moved to the
+ * OKJT kit (whose callback is /api/commerce/mpesa/callback/{token}). Safe to
+ * remove once no payment from before Dec 2026 is still pending.
+ */
 class MpesaCallbackController extends Controller
 {
     public function __invoke(Request $request, string $secret, PaymentService $payments): JsonResponse

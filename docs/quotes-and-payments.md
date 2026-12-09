@@ -63,4 +63,4 @@ KRA eTIMS submission is phase 3. Invoices already have the fields for it. It wil
   - The kit's `MpesaPaymentSettled` event triggers `QuotePayments::settled()`.
 - **Schedule:** `commerce:quotes` runs daily at 08:05 and handles reminders and expiry.
 - **Tests:** `tests/Feature/CommerceTest.php`.
-- **Still to do:** the shop checkout still uses the older `app/Services/Mpesa`. Move it onto the kit next, then delete the old code.
+- **Shop checkout** uses the same kit module: `PaymentService` sends the prompt with the order's `Payment` as the payable and applies the kit's outcome. The old Daraja client and `mpesa:reconcile` are gone.

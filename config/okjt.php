@@ -38,8 +38,8 @@ return [
 
     'switches' => [
         'mpesa' => [
-            'label' => 'Take quote payments by M-Pesa',
-            'description' => 'Customers pay a quote from its link with an M-Pesa prompt.',
+            'label' => 'Take payments by M-Pesa',
+            'description' => 'Customers get an M-Pesa prompt at checkout and on a quote\'s pay link.',
             'default' => env('OKJT_SWITCH_MPESA', true),
         ],
     ],

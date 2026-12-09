@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Rules\KenyanPhone;
-use App\Services\Mpesa\Daraja;
 use App\Services\Mpesa\PaymentService;
 use App\Support\Phone;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +15,7 @@ use Illuminate\View\View;
 /** The customer's own order page, reached by its unguessable token. */
 class OrderController extends Controller
 {
-    public function show(Order $order, Daraja $daraja): View
+    public function show(Order $order, PaymentService $payments): View
     {
         $order->load('items.plant.primaryImage', 'latestPayment');
 
@@ -25,7 +24,7 @@ class OrderController extends Controller
             'payment' => $order->latestPayment,
             'mpesaPhone' => Phone::display($order->latestPayment?->phone ?? $order->customer_phone),
             'till' => setting('till_number') ?: (config('nursery.mpesa.type') === 'till' ? config('nursery.mpesa.party_b') : null),
-            'canRetry' => $daraja->isConfigured() && ! $order->isPaid(),
+            'canRetry' => $payments->isConfigured() && ! $order->isPaid(),
         ]);
     }
 

@@ -7,11 +7,12 @@ use App\Models\AlertRecipient;
 use App\Models\NotificationLog;
 use App\Models\Payment;
 use App\Services\Alerts\AfricasTalkingSms;
-use App\Services\Mpesa\Daraja;
+use App\Services\Mpesa\PaymentService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Okjt\Kit\Payments\Mpesa\MpesaSettings;
 
 /**
  * Checks behind Settings → Site health: is the site, checkout and alerting
@@ -118,13 +119,13 @@ class SiteHealth
 
     private static function mpesa(): array
     {
-        if (! app(Daraja::class)->isConfigured()) {
-            return self::row('Payments', 'M-Pesa', self::WARN, 'Not set up: customers see the till/code fallback instead of the M-Pesa prompt.');
+        if (! app(PaymentService::class)->isConfigured()) {
+            return self::row('Payments', 'M-Pesa', self::WARN, 'Not set up or switched off: customers see the till/code fallback instead of the M-Pesa prompt. Open Settings → M-Pesa setup.');
         }
-        $env = config('nursery.mpesa.env');
+        $settings = app(MpesaSettings::class);
 
-        return $env === 'production'
-            ? self::row('Payments', 'M-Pesa', self::OK, 'Live ('.config('nursery.mpesa.type').').')
+        return $settings->app()['env'] === 'production'
+            ? self::row('Payments', 'M-Pesa', self::OK, 'Live ('.($settings->shortcode()?->isTill() ? 'till' : 'paybill').').')
             : self::row('Payments', 'M-Pesa', app()->isProduction() ? self::FAIL : self::OK, 'Sandbox: test payments only.');
     }
 

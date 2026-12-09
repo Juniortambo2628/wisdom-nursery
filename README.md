@@ -116,24 +116,27 @@ Use the same `PHP_BIN` path as above if `php` is not the right version. The sche
 
 ## Payments (M-Pesa)
 
-Safaricom Daraja STK Push (`app/Services/Mpesa`). At checkout the customer gets the M-Pesa
-prompt on their phone; the order page waits and updates by itself.
+Safaricom Daraja STK Push through the OKJT kit (`okjt/laravel-kit`, `Okjt\Kit\Payments\Mpesa`),
+shared by the shop checkout and quote payments (see `docs/quotes-and-payments.md`). The
+customer gets the M-Pesa prompt on their phone; the order or quote page waits and updates by itself.
 
-- **Callback:** `https://<domain>/api/mpesa/callback/<MPESA_CALLBACK_SECRET>`. Each
-  `CheckoutRequestID` is processed once, the amount is checked against the order, then the
-  order is marked paid, stock is reduced and the alerts go out. Raw callbacks are kept on the
-  payment and in the daily log.
-- **Missed callbacks:** `mpesa:reconcile` (scheduler, every 2 minutes) asks Safaricom about
-  prompts older than 90 seconds.
+- **Callback:** `https://<domain>/api/commerce/mpesa/callback/<token>`, one 48-character token per
+  prompt. A callback counts only if its token, `CheckoutRequestID` and amount all match the
+  prompt, and it is applied once. Then `app/Services/Mpesa/PaymentService.php` marks the order
+  paid, reduces stock and sends the alerts. A "paid" answer for the wrong amount lands as
+  *pending verification*. The old address `/api/mpesa/callback/<MPESA_CALLBACK_SECRET>` still
+  answers prompts sent before December 2026.
+- **Missed callbacks:** the kit's `okjt:mpesa-reconcile` (scheduled by the kit, every minute) asks
+  Safaricom about prompts older than a minute, and times out unanswered ones after 5 minutes.
 - **Fallback:** "No prompt? Pay to Till … and enter the M-Pesa code". The code is stored as
   *pending verification*; staff confirm it on the order (Payments → Confirm payment) after
-  checking the M-Pesa statement. Short payments land there too.
-- **Without credentials** (until Daraja is approved) no prompt is sent: the order page offers
-  the till / code fallback and WhatsApp.
-- **Going live:** in `shared/.env` set `MPESA_ENV=production`, the production consumer
-  key/secret and passkey, `MPESA_TYPE` (`paybill` or `till`), `MPESA_SHORTCODE` (the paybill,
-  or the till's store number) and `MPESA_PARTY_B` (the till customers pay to). Then make a
-  KSh 10 test purchase.
+  checking the M-Pesa statement.
+- **Without credentials, or switched off** on Settings → M-Pesa setup, no prompt is sent: the
+  order page offers the till / code fallback and WhatsApp.
+- **Going live:** on **Settings → M-Pesa setup**, choose Live and paste the production consumer
+  key/secret, paybill (or till store number and till) and passkey, then **Save and test** and
+  send a KES 1 prompt. (Or set `MPESA_ENV=production` and the `MPESA_*` values in
+  `shared/.env`; values saved on the page win.) Then make a KSh 10 test purchase.
 
 ## Alerts
 

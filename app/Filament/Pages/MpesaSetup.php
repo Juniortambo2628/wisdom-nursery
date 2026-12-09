@@ -73,7 +73,7 @@ class MpesaSetup extends Page implements HasForms
                     .'<p style="margin-top:.5rem;opacity:.75">Payment results come back to '.e($settings->callbackUrl('…')).' automatically; there is nothing to register.</p>')),
             ]),
             Forms\Components\Section::make('Daraja details')->columns(2)->schema([
-                Forms\Components\Toggle::make('on')->label('Take quote payments by M-Pesa')->columnSpanFull(),
+                Forms\Components\Toggle::make('on')->label('Take payments by M-Pesa (shop checkout and quotes)')->columnSpanFull(),
                 Forms\Components\Select::make('env')->label('Mode')->options(['sandbox' => 'Sandbox (testing, no real money)', 'production' => 'Live (real payments)'])->required()->selectablePlaceholder(false),
                 Forms\Components\Select::make('type')->label('Account type')->options(['paybill' => 'Paybill', 'till' => 'Till (Buy Goods)'])->required()->live()->selectablePlaceholder(false),
                 Forms\Components\TextInput::make('consumer_key')->label('Consumer key')->maxLength(255)->autocomplete('off'),

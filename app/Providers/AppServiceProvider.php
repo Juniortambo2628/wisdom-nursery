@@ -5,11 +5,11 @@ namespace App\Providers;
 use App\Commerce\Console\QuoteHousekeeping;
 use App\Commerce\Listeners\ApplyMpesaPayment;
 use App\Commerce\Services\CommerceSettings;
+use App\Models\Payment;
 use App\Services\Alerts\AfricasTalkingSms;
 use App\Services\Alerts\WhatsApp\CloudWhatsApp;
 use App\Services\Alerts\WhatsApp\LogWhatsApp;
 use App\Services\Alerts\WhatsApp\WhatsAppChannel;
-use App\Services\Mpesa\Daraja;
 use App\Support\Cart;
 use App\Support\NurseryCommerceSettings;
 use App\Support\QuoteList;
@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Okjt\Kit\Payments\Mpesa\MpesaPayment;
 use Okjt\Kit\Payments\Mpesa\MpesaPaymentSettled;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,7 +29,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(Cart::class);
         $this->app->scoped(QuoteList::class);
         $this->app->singleton(CommerceSettings::class, NurseryCommerceSettings::class);
-        $this->app->bind(Daraja::class, fn () => Daraja::fromConfig());
         $this->app->bind(AfricasTalkingSms::class, fn () => AfricasTalkingSms::fromConfig());
         $this->app->bind(WhatsAppChannel::class, fn () => config('nursery.whatsapp_alerts.driver') === 'cloud'
             ? new CloudWhatsApp(config('nursery.whatsapp_alerts'))
@@ -39,6 +39,12 @@ class AppServiceProvider extends ServiceProvider
     {
         // OKJT Commerce: the kit's M-Pesa outcome pays the quote and issues the invoice.
         Event::listen(MpesaPaymentSettled::class, ApplyMpesaPayment::class);
+        // A receipt number that arrives after the payment was confirmed by a status query.
+        MpesaPayment::updated(function (MpesaPayment $prompt) {
+            if ($prompt->wasChanged('mpesa_receipt') && $prompt->mpesa_receipt && $prompt->payable_type === (new Payment)->getMorphClass()) {
+                Payment::whereKey($prompt->payable_id)->whereNull('mpesa_receipt')->update(['mpesa_receipt' => $prompt->mpesa_receipt]);
+            }
+        });
         if ($this->app->runningInConsole()) {
             $this->commands([QuoteHousekeeping::class]);
         }
