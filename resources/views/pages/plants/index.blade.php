@@ -115,7 +115,7 @@
                     </table>
                 </div>
             @endif
-            <p class="mt-5 text-ink/80">Don't see it? We grow to order. <a href="{{ route('quote.show') }}" class="font-semibold text-forest underline underline-offset-2">Tell us what you need →</a></p>
+            <p class="mt-5 text-ink/80">Don't see it? We grow to order. <a href="{{ route('quote.show') }}" class="inline-flex items-center gap-1 font-semibold text-forest underline underline-offset-2">Tell us what you need <x-glyph name="arrow-right" class="h-4 w-4" /></a></p>
         </div>
 
         @include('partials.shop-sidebar')

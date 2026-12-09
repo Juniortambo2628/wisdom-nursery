@@ -1,6 +1,7 @@
 @import '@fontsource-variable/inter/index.css';
 @import './scrollbars.css';
 
-/* Layout utilities used by the dashboard's own views (tailwind.admin.config.js). */
-@config "../../tailwind.admin.config.js";
-@tailwind utilities;
+/* The dashboard views' own utilities go in a cascade layer, so Filament's stylesheet (unlayered)
+   always wins where both define a class. Unlayered, a plain `.fixed` or `.hidden` from here
+   came after Filament's `lg:sticky` / `lg:block` and broke the desktop layout (content under the sidebar). */
+@import './admin-utilities.css' layer(wn-admin);
