@@ -74,7 +74,7 @@
                 @foreach ($nav as $key => [$label, $href])
                     <a href="{{ $href }}" @if ($active === $key) aria-current="page" @endif
                        @class([
-                           'whitespace-nowrap border-b-2 py-1 text-[12px] transition',
+                           'whitespace-nowrap border-b-2 py-1 text-[13px] transition',
                            'border-leaf text-leaf' => $active === $key,
                            'border-transparent text-ink hover:text-leaf' => $active !== $key,
                        ])>{{ $label }}</a>
@@ -140,7 +140,7 @@
         <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-16">
             <div>
                 <x-logo dark />
-                <p class="mt-5 max-w-xs text-[12px] leading-relaxed">{{ setting('hero_pill', 'Quality Ornamental Plants, Grafted Fruit Trees and Horticultural Seedlings') }}</p>
+                <p class="mt-5 max-w-xs text-[13px] leading-relaxed">{{ setting('hero_pill', 'Quality Ornamental Plants, Grafted Fruit Trees and Horticultural Seedlings') }}</p>
                 @if ($closing = setting('commitment_closing'))
                     <p class="mt-3 max-w-xs text-sm italic text-moss">{{ \Illuminate\Support\Str::after($closing, '– ') }}</p>
                 @endif
@@ -150,7 +150,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Shop</h2>
-                <ul class="mt-4 space-y-2.5 text-[12px]">
+                <ul class="mt-4 space-y-2.5 text-[13px]">
                     @foreach (\App\Models\Category::orderBy('sort_order')->get() as $category)
                         <li><a href="{{ route('plants.index', ['category' => $category->slug]) }}" class="hover:text-white">{{ $category->name }}</a></li>
                     @endforeach
@@ -158,7 +158,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Help</h2>
-                <ul class="mt-4 space-y-2.5 text-[12px]">
+                <ul class="mt-4 space-y-2.5 text-[13px]">
                     <li><a href="{{ route('contact') }}#delivery" class="hover:text-white">Delivery &amp; collection</a></li>
                     <li><a href="{{ route('quote.show') }}" class="hover:text-white">Bulk orders &amp; quotes</a></li>
                     <li><a href="{{ route('posts.index') }}" class="hover:text-white">Plant care guides</a></li>
@@ -167,7 +167,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Visit</h2>
-                <ul class="mt-4 space-y-2.5 text-[12px]">
+                <ul class="mt-4 space-y-2.5 text-[13px]">
                     <li>{{ setting('address') }}</li>
                     <li>{{ setting('hours') }}</li>
                     @foreach ($phones as $p)

@@ -16,10 +16,10 @@ export const palette = {
     mpesa: '#3D9B35',  // M-Pesa pay button only
 };
 
-// Type scale: Tailwind's default sizes and line heights, 20% smaller (client request, 10 Dec 2026).
+// Type scale: Tailwind's default sizes and line heights, 88% of the original (client: 20% smaller, then 10% up).
 // Only text changes; spacing, widths and radii stay as they were. Form fields stay at 16px
 // (resources/css/app.css .input) so phones don't zoom in on them.
-const TYPE_SCALE = 0.8;
+const TYPE_SCALE = 0.88;
 const scaleRem = (v) => (typeof v === 'string' && v.endsWith('rem') ? `${+(parseFloat(v) * TYPE_SCALE).toFixed(4)}rem` : v);
 export const fontSize = Object.fromEntries(
     Object.entries(defaultTheme.fontSize).map(([k, [size, opts]]) => [k, [scaleRem(size), { ...opts, lineHeight: scaleRem(opts.lineHeight) }]]),

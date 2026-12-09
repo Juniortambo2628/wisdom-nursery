@@ -19,7 +19,7 @@
             <x-photo label="Full-screen photo: team in uniforms" dark class="absolute inset-0 h-full w-full items-start pt-6 text-[10px] sm:items-center sm:pt-0 sm:text-transparent" />
         @endif
         <div class="container-page relative flex flex-col items-center pb-28 pt-40 text-center sm:pb-36 sm:pt-32 lg:pb-44 lg:pt-44" data-reveal data-reveal-stagger>
-            <p class="text-xl font-semibold uppercase leading-snug tracking-[0.2em] text-white sm:whitespace-nowrap sm:text-[18px] sm:tracking-[0.24em] md:text-[22px] lg:text-[29px]">Wisdom Propagation Nursery</p>
+            <p class="text-xl font-semibold uppercase leading-snug tracking-[0.2em] text-white sm:whitespace-nowrap sm:text-[19px] sm:tracking-[0.24em] md:text-[25px] lg:text-[32px]">Wisdom Propagation Nursery</p>
             @php
                 // Tagline "Growing Green. Cultivating Prosperity.": the second sentence is set in green italic.
                 $tagline = setting('site_tagline', 'Growing Green. Cultivating Prosperity.');
@@ -28,7 +28,7 @@
             @if ($pill = setting('hero_pill'))
                 <p class="hero-pill mt-5">{{ $pill }}</p>
             @endif
-            <h1 class="mt-6 max-w-5xl text-[35px] leading-[1.02] text-white sm:text-6xl lg:text-[67px]">
+            <h1 class="mt-6 max-w-5xl text-[39px] leading-[1.02] text-white sm:text-6xl lg:text-[74px]">
                 {{ $tagFirst }}@if ($tagSecond) <em class="font-normal italic text-moss">{{ $tagSecond }}</em>@endif
             </h1>
             @if (($intro = setting('hero_intro')) && ! str_starts_with($intro, '['))
@@ -183,7 +183,7 @@
                             @foreach ($testimonials as $t)
                                 <figure class="mt-6 flex flex-1 flex-col" @if (! $loop->first) x-cloak @endif x-show="i === {{ $loop->index }}"
                                         x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-2">
-                                    <blockquote class="font-display text-2xl leading-snug text-forest sm:text-[22px] lg:text-[26px]">{{ $t->quote }}</blockquote>
+                                    <blockquote class="font-display text-2xl leading-snug text-forest sm:text-[25px] lg:text-[28px]">{{ $t->quote }}</blockquote>
                                     <figcaption class="mt-8 flex items-center gap-4 border-t border-ink/10 pt-6">
                                         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-forest font-semibold text-white" aria-hidden="true">{{ str($t->author)->explode(' ')->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}</span>
                                         <span>

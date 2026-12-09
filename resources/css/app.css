@@ -32,7 +32,7 @@
     /* Page container: full width with 16px gutters on phones, 1440px / 72px side padding on desktop. */
     .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-8 lg:px-gutter; }
 
-    .eyebrow { @apply text-[10px] font-bold uppercase tracking-[0.14em] text-leaf; }
+    .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.14em] text-leaf; }
     /* Subtitle over a hero photo: a frosted glass pill with a small green dot. Static (not sticky),
        so the blur is drawn once rather than on every scroll frame. */
     .hero-pill { @apply inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-center text-[10px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:tracking-[0.16em] shadow-lg shadow-black/15 backdrop-blur-md sm:px-5 sm:text-sm; }

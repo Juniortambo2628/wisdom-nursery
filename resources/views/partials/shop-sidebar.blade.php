@@ -9,7 +9,7 @@
         @if ($cartLines->isEmpty())
             <p class="mt-4 text-sm text-ink/70">Your cart is empty. Add plants from the list to pay with M-Pesa.</p>
         @else
-            <ul class="mt-4 divide-y divide-ink/10 text-[12px]">
+            <ul class="mt-4 divide-y divide-ink/10 text-[13px]">
                 @foreach ($cartLines as $line)
                     <li class="flex justify-between gap-3 py-3">
                         <span>{{ $line->label }} <span class="text-ink/50">× {{ $line->qty }}</span></span>
@@ -41,7 +41,7 @@
                 @foreach ($quoteLines as $line)
                     <li class="flex items-center justify-between gap-3">
                         <div>
-                            <p class="text-[12px]">{{ $line->plant->name }}</p>
+                            <p class="text-[13px]">{{ $line->plant->name }}</p>
                             <p class="text-sm text-ink/50">{{ $line->plant->sold_as->label() }}</p>
                         </div>
                         <form method="POST" action="{{ route('quote.items') }}" data-ajax x-data>
