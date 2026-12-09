@@ -32,10 +32,10 @@
     /* Page container: full width with 16px gutters on phones, 1440px / 72px side padding on desktop. */
     .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-8 lg:px-gutter; }
 
-    .eyebrow { @apply text-[16px] font-bold uppercase tracking-[0.14em] text-leaf; }
+    .eyebrow { @apply text-[10px] font-bold uppercase tracking-[0.14em] text-leaf; }
     /* Subtitle over a hero photo: a frosted glass pill with a small green dot. Static (not sticky),
        so the blur is drawn once rather than on every scroll frame. */
-    .hero-pill { @apply inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-center text-[13px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:tracking-[0.16em] shadow-lg shadow-black/15 backdrop-blur-md sm:px-5 sm:text-sm; }
+    .hero-pill { @apply inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-center text-[10px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:tracking-[0.16em] shadow-lg shadow-black/15 backdrop-blur-md sm:px-5 sm:text-sm; }
     .hero-pill::before { content: ''; @apply h-2 w-2 shrink-0 rounded-full bg-moss; }
 
     .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-leaf disabled:cursor-not-allowed disabled:opacity-60; }
@@ -52,7 +52,7 @@
     .badge-soon { @apply badge bg-clay/10 text-clay; }
     .badge-out { @apply badge bg-ink/5 text-ink/60; }
 
-    .input { @apply block w-full rounded-xl border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-leaf focus:ring-leaf; }
+    .input { @apply block w-full rounded-xl border-ink/15 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink/40 focus:border-leaf focus:ring-leaf; }
     .label { @apply mb-1.5 block text-sm font-medium text-ink; }
 
     /* Striped green placeholder (concepts deck) until real nursery photos arrive. */

@@ -37,7 +37,7 @@
                 @else
                     @if ($waiting)
                         <div class="flex flex-col gap-6 rounded-2xl bg-mist p-5 sm:flex-row sm:items-center sm:p-6">
-                            <div class="mx-auto w-36 shrink-0 rounded-[22px] border-[6px] border-forest bg-white p-3 text-[12px] leading-tight sm:mx-0" aria-hidden="true">
+                            <div class="mx-auto w-36 shrink-0 rounded-[22px] border-[6px] border-forest bg-white p-3 text-[10px] leading-tight sm:mx-0" aria-hidden="true">
                                 <p class="font-bold">M-PESA</p>
                                 <p class="mt-1">Pay {{ ksh($order->total) }} to WISDOM PROPAGATION NURSERY?</p>
                                 <p class="mt-2">Enter M-PESA PIN</p>

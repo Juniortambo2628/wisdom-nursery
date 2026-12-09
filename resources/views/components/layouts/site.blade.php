@@ -61,8 +61,8 @@
     {{-- Top strip --}}
     <div class="hidden bg-forest text-xs text-white/85 sm:block">
         <div class="container-page flex items-center justify-between gap-4 py-2.5">
-            <p class="whitespace-nowrap">{{ prices_shown() ? 'Pay with M-Pesa' : 'Order by quote for any quantity' }}<span class="hidden xl:inline"> · Collect at the nursery or get it delivered</span></p>
-            <p class="truncate">Call / WhatsApp <x-phone-numbers /> · {{ setting('hours') }}</p>
+            <p>{{ prices_shown() ? 'Pay with M-Pesa' : 'Order by quote for any quantity' }} · Collect at the nursery or get it delivered</p>
+            <p>Call / WhatsApp <x-phone-numbers /> · {{ setting('hours') }}</p>
         </div>
     </div>
 
@@ -74,7 +74,7 @@
                 @foreach ($nav as $key => [$label, $href])
                     <a href="{{ $href }}" @if ($active === $key) aria-current="page" @endif
                        @class([
-                           'whitespace-nowrap border-b-2 py-1 text-[18px] transition',
+                           'whitespace-nowrap border-b-2 py-1 text-[12px] transition',
                            'border-leaf text-leaf' => $active === $key,
                            'border-transparent text-ink hover:text-leaf' => $active !== $key,
                        ])>{{ $label }}</a>
@@ -88,7 +88,7 @@
                    aria-label="{{ $quoteMode ? 'Quote list' : 'Cart' }}, {{ $iconCount }} {{ \Illuminate\Support\Str::plural('item', $iconCount) }}" title="{{ $quoteMode ? 'Quote list' : 'Cart' }}">
                     <x-glyph :name="$quoteMode ? 'list' : 'cart'" />
                     @if ($iconCount > 0)
-                        <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-clay px-1 text-[13px] font-bold text-white">{{ $iconCount }}</span>
+                        <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">{{ $iconCount }}</span>
                     @endif
                 </a>
                 <button type="button" class="grid h-12 w-10 place-items-center text-forest xl:hidden" @click="menu = true" aria-label="Open menu" :aria-expanded="menu">
@@ -140,7 +140,7 @@
         <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-16">
             <div>
                 <x-logo dark />
-                <p class="mt-5 max-w-xs text-[18px] leading-relaxed">{{ setting('hero_pill', 'Quality Ornamental Plants, Grafted Fruit Trees and Horticultural Seedlings') }}</p>
+                <p class="mt-5 max-w-xs text-[12px] leading-relaxed">{{ setting('hero_pill', 'Quality Ornamental Plants, Grafted Fruit Trees and Horticultural Seedlings') }}</p>
                 @if ($closing = setting('commitment_closing'))
                     <p class="mt-3 max-w-xs text-sm italic text-moss">{{ \Illuminate\Support\Str::after($closing, '– ') }}</p>
                 @endif
@@ -150,7 +150,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Shop</h2>
-                <ul class="mt-4 space-y-2.5 text-[18px]">
+                <ul class="mt-4 space-y-2.5 text-[12px]">
                     @foreach (\App\Models\Category::orderBy('sort_order')->get() as $category)
                         <li><a href="{{ route('plants.index', ['category' => $category->slug]) }}" class="hover:text-white">{{ $category->name }}</a></li>
                     @endforeach
@@ -158,7 +158,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Help</h2>
-                <ul class="mt-4 space-y-2.5 text-[18px]">
+                <ul class="mt-4 space-y-2.5 text-[12px]">
                     <li><a href="{{ route('contact') }}#delivery" class="hover:text-white">Delivery &amp; collection</a></li>
                     <li><a href="{{ route('quote.show') }}" class="hover:text-white">Bulk orders &amp; quotes</a></li>
                     <li><a href="{{ route('posts.index') }}" class="hover:text-white">Plant care guides</a></li>
@@ -167,7 +167,7 @@
             </div>
             <div>
                 <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-white">Visit</h2>
-                <ul class="mt-4 space-y-2.5 text-[18px]">
+                <ul class="mt-4 space-y-2.5 text-[12px]">
                     <li>{{ setting('address') }}</li>
                     <li>{{ setting('hours') }}</li>
                     @foreach ($phones as $p)
