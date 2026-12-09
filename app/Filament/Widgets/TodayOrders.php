@@ -28,7 +28,7 @@ class TodayOrders extends TableWidget
             ->query(Order::query()->whereIn('status', [OrderStatus::Paid, OrderStatus::Ready, OrderStatus::Dispatched])->oldest('paid_at'))
             ->columns([
                 // On phones the customer and total fold under the number so status and buttons stay visible.
-                Tables\Columns\TextColumn::make('number')->weight('bold')->wrap()
+                Tables\Columns\TextColumn::make('number')->weight('bold')
                     ->description(fn (Order $o) => $o->status->label().' · '.$o->customer_name.' · '.ksh($o->total)),
                 Tables\Columns\TextColumn::make('customer_name')->label('Customer')->visibleFrom('md')->description(fn (Order $o) => Phone::display($o->customer_phone)),
                 Tables\Columns\TextColumn::make('total')->formatStateUsing(fn ($state) => ksh($state))->visibleFrom('md'),

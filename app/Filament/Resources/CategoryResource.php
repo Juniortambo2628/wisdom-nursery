@@ -38,7 +38,7 @@ class CategoryResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name'),
                 Tables\Columns\TextColumn::make('plants_count')->counts('plants')->label('Plants'),
-                Tables\Columns\TextColumn::make('summary')->wrap()->toggleable(),
+                Tables\Columns\TextColumn::make('summary')->toggleable(),
             ])
             ->filters([])
             ->actions([Tables\Actions\EditAction::make()]);

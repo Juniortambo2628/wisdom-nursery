@@ -61,7 +61,7 @@ class QuoteRequestResource extends Resource
                     ->description(fn (QuoteRequest $r) => $r->created_at->diffForHumans()),
                 Tables\Columns\TextColumn::make('name')->searchable()
                     ->description(fn (QuoteRequest $r) => trim(($r->organisation ? $r->organisation.' · ' : '').Phone::display($r->phone))),
-                Tables\Columns\TextColumn::make('items_summary')->label('Plants')->wrap()
+                Tables\Columns\TextColumn::make('items_summary')->label('Plants')
                     ->state(fn (QuoteRequest $r) => $r->items->map(fn ($i) => number_format($i->quantity).' × '.$i->plant_name)->implode(', ')),
                 Tables\Columns\TextColumn::make('location')->placeholder('-')->toggleable(),
                 Tables\Columns\SelectColumn::make('status')->options(self::statusOptions())->selectablePlaceholder(false),

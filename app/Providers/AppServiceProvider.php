@@ -37,6 +37,17 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Dashboard tables: one line per cell. Long text (plant lists, messages, notes) is cut
+        // with "…" and shown in full on hover, so rows keep one height and columns stay even.
+        \Filament\Tables\Columns\TextColumn::configureUsing(fn (\Filament\Tables\Columns\TextColumn $column) => $column
+            ->limit(40)
+            ->tooltip(function (\Filament\Tables\Columns\TextColumn $column): ?string {
+                $state = $column->getState();
+                $text = is_array($state) ? implode(', ', $state) : (is_scalar($state) ? (string) $state : '');
+
+                return mb_strlen($text) > 40 ? $text : null;
+            }));
+
         // OKJT Commerce: the kit's M-Pesa outcome pays the quote and issues the invoice.
         Event::listen(MpesaPaymentSettled::class, ApplyMpesaPayment::class);
         // A receipt number that arrives after the payment was confirmed by a status query.

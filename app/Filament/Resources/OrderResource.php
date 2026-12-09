@@ -49,7 +49,7 @@ class OrderResource extends Resource
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                Tables\Columns\TextColumn::make('number')->label('Order')->searchable()->weight('bold')->wrap()
+                Tables\Columns\TextColumn::make('number')->label('Order')->searchable()->weight('bold')
                     ->description(fn (Order $o) => $o->status->label().' · '.$o->customer_name.' · '.ksh($o->total)),
                 Tables\Columns\TextColumn::make('customer_name')->label('Customer')->searchable()->visibleFrom('md')
                     ->description(fn (Order $o) => Phone::display($o->customer_phone)),

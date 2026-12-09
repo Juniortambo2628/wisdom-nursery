@@ -39,8 +39,8 @@ class NotificationLogResource extends Resource
                 Tables\Columns\TextColumn::make('channel')->badge(),
                 Tables\Columns\TextColumn::make('recipient')->searchable(),
                 Tables\Columns\TextColumn::make('status')->badge()->color(fn ($state) => match ($state) { 'sent' => 'success', 'failed' => 'danger', 'skipped' => 'warning', default => 'gray' }),
-                Tables\Columns\TextColumn::make('error')->wrap()->placeholder('-')->toggleable(),
-                Tables\Columns\TextColumn::make('body')->wrap()->limit(80)->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('error')->placeholder('-')->toggleable(),
+                Tables\Columns\TextColumn::make('body')->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
     Tables\Filters\SelectFilter::make('status')->options(['sent' => 'Sent', 'failed' => 'Failed', 'skipped' => 'Skipped', 'logged' => 'Logged only']),

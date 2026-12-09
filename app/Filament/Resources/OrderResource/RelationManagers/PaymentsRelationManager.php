@@ -36,7 +36,7 @@ class PaymentsRelationManager extends RelationManager
                         PaymentStatus::Failed, PaymentStatus::Rejected, PaymentStatus::Cancelled => 'danger',
                         default => 'gray',
                     }),
-                Tables\Columns\TextColumn::make('result_desc')->label('Details')->wrap()->toggleable(),
+                Tables\Columns\TextColumn::make('result_desc')->label('Details')->toggleable(),
             ])
             ->actions([
                 Tables\Actions\Action::make('confirm')->label('Confirm payment')->icon('heroicon-o-check')->color('success')->button()

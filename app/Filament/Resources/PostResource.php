@@ -40,7 +40,7 @@ class PostResource extends Resource
         return $table
             ->defaultSort('published_at', 'desc')
             ->columns([
-                Tables\Columns\TextColumn::make('title')->searchable()->wrap(),
+                Tables\Columns\TextColumn::make('title')->searchable(),
                 Tables\Columns\TextColumn::make('category'),
                 Tables\Columns\TextColumn::make('published_at')->label('Published')->date('j M Y')->placeholder('Draft'),
             ])

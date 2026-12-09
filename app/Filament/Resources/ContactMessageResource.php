@@ -38,7 +38,7 @@ class ContactMessageResource extends Resource
             ->columns([
                 Tables\Columns\IconColumn::make('read_at')->label('')->boolean()->trueIcon('heroicon-o-envelope-open')->falseIcon('heroicon-s-envelope')->falseColor('warning'),
                 Tables\Columns\TextColumn::make('name')->searchable()->description(fn ($record) => \App\Support\Phone::display($record->phone)),
-                Tables\Columns\TextColumn::make('message')->wrap()->limit(120),
+                Tables\Columns\TextColumn::make('message'),
                 Tables\Columns\TextColumn::make('created_at')->since()->label('When'),
             ])
             ->filters([])

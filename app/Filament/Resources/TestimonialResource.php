@@ -34,7 +34,7 @@ class TestimonialResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('quote')->wrap()->limit(100),
+                Tables\Columns\TextColumn::make('quote'),
                 Tables\Columns\TextColumn::make('author'),
                 Tables\Columns\ToggleColumn::make('is_active')->label('Shown'),
             ])

@@ -38,7 +38,7 @@ class GalleryImageResource extends Resource
             ->defaultSort('sort_order')->reorderable('sort_order')
             ->columns([
                 Tables\Columns\ImageColumn::make('path')->disk('public')->label('')->square(),
-                Tables\Columns\TextColumn::make('caption')->wrap(),
+                Tables\Columns\TextColumn::make('caption'),
                 Tables\Columns\TextColumn::make('category')->badge()->formatStateUsing(fn ($state) => GalleryImage::CATEGORIES[$state] ?? $state),
                 Tables\Columns\ToggleColumn::make('is_active')->label('Shown'),
             ])

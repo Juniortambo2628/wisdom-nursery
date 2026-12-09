@@ -211,7 +211,7 @@ class QuoteResource extends Resource
                 Tables\Columns\TextColumn::make('status')->badge()
                     ->formatStateUsing(fn (QuoteStatus $state) => $state->label())
                     ->color(fn (QuoteStatus $state) => $state->color()),
-                Tables\Columns\TextColumn::make('progress')->label('Latest')->wrap()
+                Tables\Columns\TextColumn::make('progress')->label('Latest')
                     ->state(fn (Quote $q) => self::progress($q))
                     ->color(fn (Quote $q) => $q->last_payment_error && $q->status === QuoteStatus::Sent ? 'danger' : null),
                 Tables\Columns\TextColumn::make('valid_until')->label('Valid until')->date('j M')->placeholder('-')->toggleable(),
