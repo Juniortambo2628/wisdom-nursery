@@ -19,7 +19,7 @@
         transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         transition-delay: var(--reveal-delay, 0ms);
     }
-    body { @apply font-sans; }
+    body { @apply font-sans text-base; }
     h1, h2, h3, h4 { @apply font-display font-normal text-ink; letter-spacing: -0.01em; }
     [x-cloak] { display: none !important; }
 }
@@ -32,10 +32,10 @@
     /* Page container: full width with 16px gutters on phones, 1440px / 72px side padding on desktop. */
     .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-8 lg:px-gutter; }
 
-    .eyebrow { @apply text-[13px] font-bold uppercase tracking-[0.14em] text-leaf; }
+    .eyebrow { @apply text-[16px] font-bold uppercase tracking-[0.14em] text-leaf; }
     /* Subtitle over a hero photo: a frosted glass pill with a small green dot. Static (not sticky),
        so the blur is drawn once rather than on every scroll frame. */
-    .hero-pill { @apply inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-center text-[11px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:tracking-[0.16em] shadow-lg shadow-black/15 backdrop-blur-md sm:px-5 sm:text-sm; }
+    .hero-pill { @apply inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-center text-[13px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:tracking-[0.16em] shadow-lg shadow-black/15 backdrop-blur-md sm:px-5 sm:text-sm; }
     .hero-pill::before { content: ''; @apply h-2 w-2 shrink-0 rounded-full bg-moss; }
 
     .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-leaf disabled:cursor-not-allowed disabled:opacity-60; }

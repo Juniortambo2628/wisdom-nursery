@@ -16,7 +16,7 @@
         @if ($eyebrow)
             <p class="hero-pill">{{ $eyebrow }}</p>
         @endif
-        <h1 class="mt-5 max-w-4xl text-[40px] leading-[1.05] text-white sm:text-6xl lg:text-[84px] lg:leading-[1.02]">{{ $title }}</h1>
+        <h1 class="mt-5 max-w-4xl text-[48px] leading-[1.05] text-white sm:text-6xl lg:text-[101px] lg:leading-[1.02]">{{ $title }}</h1>
         @if ($intro)
             <p class="mt-6 max-w-3xl text-lg font-medium leading-relaxed text-white sm:text-xl lg:text-2xl lg:leading-relaxed">{{ $intro }}</p>
         @endif

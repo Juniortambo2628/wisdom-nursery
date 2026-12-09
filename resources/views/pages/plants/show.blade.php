@@ -46,7 +46,7 @@
                     <x-photo :label="'Main photo: '.$plant->name" class="aspect-square w-full rounded-image-lg" />
                     <div class="mt-4 grid grid-cols-4 gap-3">
                         @foreach (['In pot', 'Leaf close-up', 'Grown plant', 'In place'] as $thumb)
-                            <x-photo :label="$thumb" @class(['aspect-[4/3] w-full rounded-image text-[10px]', 'ring-2 ring-leaf ring-offset-2 ring-offset-mist' => $loop->first]) />
+                            <x-photo :label="$thumb" @class(['aspect-[4/3] w-full rounded-image text-[12px]', 'ring-2 ring-leaf ring-offset-2 ring-offset-mist' => $loop->first]) />
                         @endforeach
                     </div>
                 @else

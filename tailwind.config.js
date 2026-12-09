@@ -16,6 +16,14 @@ export const palette = {
     mpesa: '#3D9B35',  // M-Pesa pay button only
 };
 
+// Type scale: Tailwind's default sizes and line heights, 20% larger (client request, 10 Dec 2026).
+// Only text grows; spacing, widths and radii stay as they were.
+const TYPE_SCALE = 1.2;
+const scaleRem = (v) => (typeof v === 'string' && v.endsWith('rem') ? `${+(parseFloat(v) * TYPE_SCALE).toFixed(4)}rem` : v);
+export const fontSize = Object.fromEntries(
+    Object.entries(defaultTheme.fontSize).map(([k, [size, opts]]) => [k, [scaleRem(size), { ...opts, lineHeight: scaleRem(opts.lineHeight) }]]),
+);
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -26,6 +34,7 @@ export default {
         './app/**/*.php',
     ],
     theme: {
+        fontSize,
         extend: {
             colors: palette,
             fontFamily: {

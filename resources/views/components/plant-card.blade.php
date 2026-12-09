@@ -5,7 +5,7 @@
     </a>
     <div class="flex flex-1 flex-col p-5">
         <p @class([
-            'text-[11px] font-bold uppercase tracking-[0.12em]',
+            'text-[13px] font-bold uppercase tracking-[0.12em]',
             'text-leaf' => in_array($plant->availabilityTone(), ['ready', 'request'], true),
             'text-clay' => $plant->availabilityTone() === 'soon',
             'text-ink/50' => $plant->availabilityTone() === 'out',

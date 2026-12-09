@@ -17,7 +17,7 @@
                 <section class="card divide-y divide-ink/10" aria-label="Items">
                     @foreach ($lines as $line)
                         <div class="flex flex-wrap items-center gap-4 p-5 sm:flex-nowrap sm:p-6">
-                            <x-photo :src="$line->plant->primaryImage?->url()" label="Img" class="h-16 w-16 shrink-0 rounded-xl text-[9px]" />
+                            <x-photo :src="$line->plant->primaryImage?->url()" label="Img" class="h-16 w-16 shrink-0 rounded-xl text-[11px]" />
                             <div class="min-w-0 flex-1">
                                 <a href="{{ route('plants.show', $line->plant) }}" class="font-semibold hover:text-leaf">{{ $line->label }}</a>
                                 <p class="text-sm text-ink/70">{{ ksh($line->unitPrice) }} each

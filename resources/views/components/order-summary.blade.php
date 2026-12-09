@@ -5,7 +5,7 @@
     <ul class="mt-6 divide-y divide-ink/10">
         @foreach ($lines as $line)
             <li class="flex items-center gap-4 py-4">
-                <x-photo :src="$line->plant?->primaryImage?->url()" label="Img" class="h-14 w-14 shrink-0 rounded-xl text-[9px]" />
+                <x-photo :src="$line->plant?->primaryImage?->url()" label="Img" class="h-14 w-14 shrink-0 rounded-xl text-[11px]" />
                 <div class="min-w-0 flex-1">
                     <p class="font-semibold">{{ $line->label }}</p>
                     <p class="text-sm text-ink/70">Qty {{ $line->qty }}
