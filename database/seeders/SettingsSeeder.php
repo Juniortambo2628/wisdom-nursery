@@ -39,7 +39,7 @@ class SettingsSeeder extends Seeder
             'map_link' => '',
             'latitude' => '',
             'longitude' => '',
-            'hours' => '[Monday – Sunday, 8:00am – 5:00pm]',
+            'hours' => 'Monday – Sunday',
             'phone' => '[+254 7XX XXX XXX]',
             'email' => '[orders@…]',
             'till_number' => '', // shown in the "No prompt? Pay to Till …" fallback

@@ -7,7 +7,8 @@
         'url' => route('home'),
         'telephone' => collect(site_phones())->first(fn ($p) => $p['tel'])['number'] ?? null,
         'address' => str_starts_with((string) setting('address'), '[') ? null : setting('address'),
-        'openingHours' => str_starts_with((string) setting('hours'), '[') ? null : setting('hours'),
+        // "Mo-Su" with no times is schema.org for open all day, every day.
+        'openingHours' => setting('hours') === \Database\Seeders\OpenEveryDaySeeder::DAYS ? 'Mo-Su' : (str_starts_with((string) setting('hours'), '[') ? null : setting('hours')),
         'geo' => setting('latitude') ? ['@type' => 'GeoCoordinates', 'latitude' => setting('latitude'), 'longitude' => setting('longitude')] : null,
         'paymentAccepted' => 'M-Pesa',
     ]);
