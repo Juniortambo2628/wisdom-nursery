@@ -71,7 +71,7 @@
                     'text-leaf' => in_array($plant->availabilityTone(), ['ready', 'request'], true),
                     'text-clay' => $plant->availabilityTone() === 'soon',
                     'text-red-700' => $plant->availabilityTone() === 'out'])>
-                    ● {{ $plant->availabilityTone() === 'ready' ? 'In stock · '.number_format($plant->stock_qty).' available' : $plant->availabilityLabel() }}
+                    ● {{ $plant->availabilityTone() === 'ready' ? 'In stock' : $plant->availabilityLabel() }}
                 </p>
                 <h1 class="mt-3 text-4xl sm:text-5xl lg:text-6xl">{{ $plant->name }}</h1>
                 @if ($plant->code)
@@ -158,7 +158,7 @@
                 @endif
 
                 <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink/80">
-                    @if (prices_shown())<x-mpesa-badge /> Pay on your phone <span aria-hidden="true">·</span>@endif Collect, or delivery to {{ setting('delivery_areas_summary', '[areas]') }}
+                    @if (prices_shown())<x-mpesa-badge /> Pay on your phone <span aria-hidden="true">·</span>@endif Collect, or delivery to {{ setting('delivery_areas_summary', '[areas]') }} <span aria-hidden="true">·</span> Delivery prices vary with location.
                 </p>
 
                 @php
@@ -187,6 +187,7 @@
             <div>
                 <h2 class="text-2xl">Delivery &amp; collection</h2>
                 <p class="mt-3 text-ink/80">{{ setting('delivery_text', '[Delivery areas, fees and how long plants keep after collection.]') }}</p>
+                <p class="mt-2 font-semibold text-ink/80">Delivery prices vary with location.</p>
             </div>
             <div>
                 <h2 class="text-2xl">Questions?</h2>

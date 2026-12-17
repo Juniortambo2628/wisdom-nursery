@@ -37,7 +37,7 @@
                 </section>
                 <section class="card self-start p-6 sm:p-8">
                     <div class="flex justify-between text-xl font-semibold"><span>Subtotal</span><span class="text-forest">{{ ksh($subtotal) }}</span></div>
-                    <p class="mt-2 text-sm text-ink/70">Collection is free. Delivery fees are shown at the next step.</p>
+                    <p class="mt-2 text-sm text-ink/70">Collection is free. Delivery prices vary with location. Delivery fees are shown at the next step.</p>
                     @if (prices_shown())
                     <a href="{{ route('checkout.show') }}" class="btn-primary mt-6 w-full">Checkout · <x-mpesa-badge /></a>
                     @else

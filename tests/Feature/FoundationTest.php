@@ -183,3 +183,15 @@ it('puts the farm photos first in the gallery without negative sort orders', fun
         ->and(Plant::where('slug', 'queen-palm')->first()->primaryImage->path)->toBe('site/round3/queen-palm.webp')
         ->and(Setting::get('service_4_title'))->toBe('Tree grafting');
 });
+
+it('shows the nursery as open Monday to Sunday, keeping the hours staff saved', function () {
+    $everyDay = fn (string $h) => \Database\Seeders\OpenEveryDaySeeder::everyDay($h);
+    expect($everyDay('[Mon–Sat 8:00am – 5:00pm]'))->toBe('[Monday – Sunday, 8:00am – 5:00pm]')
+        ->and($everyDay('Mon - Fri, 7:30am – 6:00pm'))->toBe('Monday – Sunday, 7:30am – 6:00pm')
+        ->and($everyDay('Monday to Saturday 8am-5pm'))->toBe('Monday – Sunday, 8am-5pm')
+        ->and($everyDay('8:00am – 5:00pm'))->toBe('Monday – Sunday, 8:00am – 5:00pm');
+
+    \App\Models\Setting::put('hours', 'Mon–Sat 8:00am – 5:00pm');
+    $this->seed(\Database\Seeders\OpenEveryDaySeeder::class);
+    $this->get('/contact')->assertSee('Monday – Sunday, 8:00am – 5:00pm')->assertDontSee('Mon–Sat');
+});

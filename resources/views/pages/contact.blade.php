@@ -32,6 +32,7 @@
             <div>
                 <h2 class="text-3xl">Delivery &amp; collection</h2>
                 <p class="mt-4 text-ink/80">{{ setting('delivery_text') }}</p>
+                <p class="mt-2 font-semibold text-ink/80">Delivery prices vary with location.</p>
                 @if (($areas = \App\Models\DeliveryArea::where('is_active', true)->orderBy('sort_order')->get())->isNotEmpty())
                     <ul class="card mt-6 divide-y divide-ink/10">
                         @foreach ($areas as $a)

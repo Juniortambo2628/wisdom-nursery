@@ -208,3 +208,11 @@ it('leaves the team section off the About page while team members are switched o
     \App\Models\TeamMember::query()->update(['is_active' => true]);
     $this->get('/about')->assertSee('Meet the team');
 });
+
+it('says delivery prices vary with location and hides the stock count', function () {
+    $plant = Plant::where('is_active', true)->first();
+    $plant->update(['availability' => \App\Enums\Availability::Ready, 'stock_qty' => 437]);
+
+    $this->get(route('plants.show', $plant))->assertSee('In stock')->assertSee('Delivery prices vary with location.')->assertDontSee('437 available');
+    $this->get('/contact')->assertSee('Delivery prices vary with location.');
+});

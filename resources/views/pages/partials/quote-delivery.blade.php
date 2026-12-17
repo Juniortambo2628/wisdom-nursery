@@ -29,7 +29,7 @@
                     <label class="{{ $card }}">
                         <input type="radio" name="fulfilment" value="delivery" class="sr-only" x-model="fulfilment">
                         <span class="block font-semibold">Deliver to me</span>
-                        <span class="mt-1 block text-sm text-ink/70">Drop a pin where we should bring them</span>
+                        <span class="mt-1 block text-sm text-ink/70">Drop a pin where we should bring them. Delivery prices vary with location.</span>
                     </label>
                     <label class="{{ $card }}">
                         <input type="radio" name="fulfilment" value="collect" class="sr-only" x-model="fulfilment">

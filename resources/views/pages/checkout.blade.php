@@ -37,7 +37,7 @@
                             @else
                                 <div class="rounded-2xl border-2 border-dashed border-ink/10 p-4 text-sm text-ink/70">
                                     <span class="block font-semibold text-ink/80">Deliver to me</span>
-                                    Ask us on WhatsApp about delivery to your area.
+                                    Ask us on WhatsApp about delivery to your area. Delivery prices vary with location.
                                 </div>
                             @endif
                         </div>

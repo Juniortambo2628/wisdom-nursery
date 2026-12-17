@@ -61,6 +61,7 @@ class DatabaseSeeder extends Seeder
         AppleMangoPhotoSeeder::class,
         NurseryPhotosDec8Seeder::class,
         HideTeamSeeder::class,
+        OpenEveryDaySeeder::class,
     ];
 
     public function run(): void
